@@ -2,7 +2,7 @@
   "mcpServers": {
     "didit": {
       "type": "http",
-      "url": "https://mcp.didit.me/mcp"
+      "url": "https://mcp.didit.me/mcp/claude"
     }
   }
 }
