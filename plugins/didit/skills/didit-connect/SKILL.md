@@ -54,8 +54,8 @@ For any question about how Didit works, a feature, a webhook payload or an SDK, 
 
 The server URL accepts two query parameters. The person adds them when they connect:
 
-- `https://mcp.didit.me/mcp?toolsets=core` loads a shorter list of tools. The rest stays reachable through the discovery tools.
-- `read_only=true` lists only tools that read data, for example `https://mcp.didit.me/mcp?toolsets=core&read_only=true`. Nothing can be changed on such a connection.
+- `https://mcp.didit.me/mcp/claude?toolsets=core` loads a shorter list of tools. The rest stays reachable through the discovery tools.
+- `read_only=true` lists only tools that read data, for example `https://mcp.didit.me/mcp/claude?toolsets=core&read_only=true`. Nothing can be changed on such a connection.
 
 ## Integration code is a different job
 
