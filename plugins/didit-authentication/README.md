@@ -2,7 +2,7 @@
 
 For developers adding Didit end-user sign-in (hosted pages, passkeys, codes, social sign-in and organization SSO) to their own app. Didit Authentication signs your customers into your application; it is separate from signing into the Didit console and from identity verification.
 
-This plugin provides guidance and documentation search, and uses the Didit MCP server's Authentication setup tools to read an application's setup and turn sign-in methods on and off (with Didit's test provider apps on a sandbox application). Turning Authentication itself on for an application, and the redirect URLs, allowed origins, session and password settings, stay in the Didit console. The plugin's four skills help the assistant plan the integration and write code from the current Didit documentation, which it searches with `didit_docs_search`, and find your application with `didit_context_get`. Authentication is new, so the skills tell the assistant to check the current documentation page before writing code.
+This plugin provides guidance and documentation search, and uses the Didit MCP server's Authentication setup tools to read an application's setup and turn sign-in methods on and off (with Didit's test provider apps on a sandbox application). It can also change the redirect URLs, allowed origins, session, password and sign-up settings, sign-in protection, identity checks at sign-up and step-up (including a selfie), and the custom sign-in domain, each after you agree. Turning Authentication itself on for an application stays in the Didit console. The plugin's four skills help the assistant plan the integration and write code from the current Didit documentation, which it searches with `didit_docs_search`, and find your application with `didit_context_get`. Authentication is new, so the skills tell the assistant to check the current documentation page before writing code.
 
 ## Which Didit plugin should I install?
 
@@ -54,12 +54,12 @@ Already added the Didit server by hand, or installed the `didit` plugin? Keep it
 | didit-auth-integrate | Hosted flow with PKCE, code exchange, token validation as the docs specify, refresh, sign-out |
 | didit-auth-events | Sign-in timeline, auth webhooks, event rules, linking sign-in risk to other products |
 
-Checked against the live server on 2026-11-18 with a customer account: 206 tools for a signed-in person on the hosted server as of 2026-11-18 (97 read, 75 write, 34 destructive); 178 on an API key connection; the open-source build lists 167. `?toolsets=core` lists 29 and `read_only=true` lists 97. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.
+Checked on 2026-12-01 against the server release v5.1.91, as a customer account (organization owner): `https://mcp.didit.me/mcp/claude`, the endpoint this plugin connects to, lists 262 tools to a signed-in person (139 read, 86 write, 37 destructive). That is the full catalog of 280 without the 18 Travel Rule tools that change data, so Travel Rule work is read-only here. `?toolsets=core` lists 29 and `read_only=true` lists 139. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.
 
 ## What this plugin does on your machine and where data goes
 
 - The plugin runs no code on your machine. It has no hooks, no scripts and no executable binaries (the only binary file is the icon image), and it sends nothing by itself.
-- It contains text instructions (the skills) and one entry that points your client at `https://mcp.didit.me/mcp`.
+- It contains text instructions (the skills) and one entry that points your client at `https://mcp.didit.me/mcp/claude`.
 - When you ask for something, the assistant calls the Didit MCP server over HTTPS as you, after you sign in with OAuth ("Log in with Didit"). It acts with the permissions of your role. The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error. You sign in with OAuth, so the plugin never asks for your Didit password or an API key.
 - It reads data from your Didit account and writes back only the changes you approve.
 - Authentication is billed per monthly active user. Nothing in this plugin triggers that billing. See https://didit.me/pricing.
@@ -71,14 +71,14 @@ Checked against the live server on 2026-11-18 with a customer account: 206 tools
 
 ## Shorter tool list (optional)
 
-The plugins connect to the full server so they share one connection with any other Didit plugin or connector. For a shorter tool list, connect the `didit` server yourself to the URL for your plugin:
+The plugins connect to the Claude directory endpoint (the full catalog without the Travel Rule write tools) so they share one connection with any other Didit plugin or connector. For a shorter tool list, connect the `didit` server yourself to the URL for your plugin:
 
 | Plugin | Shorter connection |
 |---|---|
-| `didit` | `https://mcp.didit.me/mcp?toolsets=core` |
-| `didit-transaction-monitoring` | `https://mcp.didit.me/mcp?toolsets=core,transactions,cases,investigator,webhooks` |
-| `didit-user-management` | `https://mcp.didit.me/mcp?toolsets=core,vendors,lists,account` |
-| `didit-authentication` | `https://mcp.didit.me/mcp?toolsets=core,docs` |
+| `didit` | `https://mcp.didit.me/mcp/claude?toolsets=core` |
+| `didit-transaction-monitoring` | `https://mcp.didit.me/mcp/claude?toolsets=core,transactions,cases,investigator,webhooks` |
+| `didit-user-management` | `https://mcp.didit.me/mcp/claude?toolsets=core,vendors,lists,account` |
+| `didit-authentication` | `https://mcp.didit.me/mcp/claude?toolsets=core,docs` |
 
 `core` includes `didit_context_get` and `didit_docs_search`. When a shorter list leaves tools out, the discovery tools can still reach them. Add `read_only=true` to restrict the connection to read-only tools. The skills tell the assistant what changes on such a connection.
 

@@ -1,7 +1,7 @@
 {
   "name": "didit-transaction-monitoring",
   "displayName": "Didit Transaction Monitoring",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Transaction monitoring from chat: search transactions, back-test rules, screen wallets, run the Travel Rule, work alerts and cases, and review the AI Investigator queue in your Didit account.",
   "author": {
     "name": "Didit",
@@ -20,7 +20,7 @@
     "wallet-screening",
     "mcp"
   ],
-  "icon": "./assets/didit-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.didit.me/integration/mcp/overview",
   "supportUrl": "https://help.didit.me",
   "privacyPolicyUrl": "https://didit.me/terms/privacy-policy",

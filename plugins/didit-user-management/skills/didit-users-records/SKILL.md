@@ -21,6 +21,10 @@ Report what the tools return about the user's sessions and status. Do not assume
 
 `didit_vendor_user_create` pre-registers a person. Required: `vendor_data`. Optional: `full_name`, `display_name`, `date_of_birth` (YYYY-MM-DD), `status`, `metadata`, `approved_emails`, `approved_phones`, `issuing_states`.
 
+To also email the person a link to a verification, add `send_verification_link: true` with `email`, `workflow_id`, optional `language`, and `confirm: true`. That email reaches a real person and the verification it starts can use Didit credits in a live application: name the address (masked), the workflow and the application, and send `confirm: true` only after the person agreed to that exact email. Without `send_verification_link` the tool needs no `confirm`.
+
+Read the `workflow_id` from the application's workflows (`didit_workflow_list`); never invent one.
+
 Show the fields and wait for a yes before creating it.
 
 ## 3. Update a user

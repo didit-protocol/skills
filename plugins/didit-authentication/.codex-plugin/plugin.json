@@ -1,6 +1,6 @@
 {
   "name": "didit-authentication",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Add Didit end-user sign-in (hosted pages, passkeys, codes, social, SSO) to your app, and set up its sign-in methods and settings with the Didit MCP tools and docs search.",
   "author": {
     "name": "Didit",
@@ -37,8 +37,8 @@
       "How should my backend verify a Didit access token?",
       "Which webhooks tell me about a sign-in from a new device?"
     ],
-    "composerIcon": "./assets/didit-icon.png",
-    "logo": "./assets/didit-icon.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
     "screenshots": []
   }
 }

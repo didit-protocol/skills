@@ -1,7 +1,7 @@
 {
   "name": "didit-authentication",
   "displayName": "Didit Authentication",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Add Didit end-user sign-in (hosted pages, passkeys, codes, social, SSO) to your app, and set up its sign-in methods and settings with the Didit MCP tools and docs search.",
   "author": {
     "name": "Didit",
@@ -20,7 +20,7 @@
     "jwt",
     "mcp"
   ],
-  "icon": "./assets/didit-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.didit.me/authentication/overview",
   "supportUrl": "https://help.didit.me",
   "privacyPolicyUrl": "https://didit.me/terms/privacy-policy",

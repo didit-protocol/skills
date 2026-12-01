@@ -1,6 +1,6 @@
 {
   "name": "didit-transaction-monitoring",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Transaction monitoring from chat: search transactions, back-test rules, screen wallets, run the Travel Rule, work alerts and cases, and review the AI Investigator queue in your Didit account.",
   "author": {
     "name": "Didit",
@@ -37,8 +37,8 @@
       "Back-test a rule for daily outbound transfers over 10,000",
       "Show me the Investigator reports that are ready to accept"
     ],
-    "composerIcon": "./assets/didit-icon.png",
-    "logo": "./assets/didit-icon.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
     "screenshots": []
   }
 }

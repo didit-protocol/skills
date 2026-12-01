@@ -32,12 +32,12 @@ To read a rule in full, pass its id to `didit_transaction_rule_get` (see didit-t
 `didit_transaction_create` records a transaction in the application and runs its rules on it.
 
 - Required: `transaction_id` (the customer's own unique id), `transaction_category`, `transaction_details` and `subject` (the party that started the transaction, usually a `vendor_data` reference).
-- `transaction_category` is one of `finance`, `kyc`, `travel_rule`, `user_event`, `audit_trail_event`, `gambling_bet`, `gambling_limit_change`, `gambling_bonus_change`. The shapes of `transaction_details` and `subject` depend on it.
-- Optional: `counterparty`, `transaction_at` (ISO timestamp), `time_zone`, `custom_properties` (values rules read as `custom_values.<key>`), `travel_rule_details`, `network_snapshot`, `include_crypto_screening`.
+- `transaction_category` is one of `finance`, `kyc`, `user_event`, `audit_trail_event`, `gambling_bet`, `gambling_limit_change`, `gambling_bonus_change`. The shapes of `transaction_details` and `subject` depend on it. This connector creates no Travel Rule transfer: a crypto transfer that needs the Travel Rule is submitted from the customer's own backend or the Didit console (see didit-tm-travel-rule).
+- Optional: `counterparty`, `transaction_at` (ISO timestamp), `time_zone`, `custom_properties` (values rules read as `custom_values.<key>`), `network_snapshot`, `include_crypto_screening`.
 
 Before building a payload, call `didit_docs_search` for the category's field names. Do not guess them.
 
-This writes a real transaction that real rules act on. In a live application this can use your Didit credits: past the plan's monthly allowance a transaction is charged, and an outbound Travel Rule transfer can be charged in its place. In a live application, or one whose mode is unknown, say so with the full payload and wait for the person to agree before calling it. `include_crypto_screening` adds a wallet screening that is billed on its own: name it separately in the same question. Never state a price: link https://didit.me/pricing.
+This writes a real transaction that real rules act on. In a live application this can use your Didit credits: past the plan's monthly allowance a transaction is charged. In a live application, or one whose mode is unknown, say so with the full payload and wait for the person to agree before calling it. `include_crypto_screening` adds a wallet screening that is billed on its own: name it separately in the same question. Never state a price: link https://didit.me/pricing.
 
 ## 4. Next steps after a flagged transaction
 

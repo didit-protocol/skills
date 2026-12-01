@@ -1,6 +1,6 @@
 ---
 name: didit-auth-sign-in-methods
-description: Helps choose and set up the sign-in methods their users get with Didit Authentication. Use when the user asks about "passkeys", "magic links", "email or phone codes", "social sign-in", "organization SSO", "MFA", "password reset", "who can sign up", "invitations", or building their own sign-in screens with Didit.
+description: Helps choose and set up the sign-in methods their users get with Didit Authentication. Use when the user asks about "passkeys", "magic links", "email or phone codes", "social sign-in", "organization SSO", "MFA", "password reset", "who can sign up", "invitations", "redirect URLs", "bot protection", "sign in with a selfie", "verify identity at sign-up", "custom sign-in domain", or building their own sign-in screens with Didit.
 ---
 
 # Sign-in methods, MFA and password reset
@@ -60,6 +60,15 @@ With `sign_in_ui: "own"`, the app calls JSON endpoints instead of the hosted pag
 - Phone needs the verification workflow whose phone step sends the code (`workflow_id`). The Didit ID Wallet method is always on.
 - After each change call `didit_authentication_get` again and report what it shows.
 
+## 8. Redirects, sign-up rules, protection, identity checks and the custom domain
+
+Read first, describe the exact change and the application (sandbox or live), and wait for a clear yes before each write (rule 6 of didit-auth-start). Read the result back and report what it shows.
+
+- `didit_authentication_configuration_update` changes only the fields sent; a list replaces the saved one, so send every entry to keep. Fields: `redirect_uris` (https, or http on localhost in sandbox), `allowed_origins`, `post_logout_redirect_uri`, `session_lifetime`, `idle_timeout`, `multiple_sessions`, `password_min_length`, `revoke_on_password_change`, `allow_subaddresses`, `signup_policy` (`anyone`, `invited` or `allowed_domains`) and `allowed_email_domains`.
+- `didit_authentication_section_get` with `section` reads one of `branding` (sign-in texts and legal links), `emails` (add `email` to preview one), `protection` (bots, credential stuffing, brute force, disposable emails, VPN, impossible travel), `verified`, `domain` (with the DNS record) or `native_apps`.
+- `didit_authentication_section_update` with `section` and `settings` changes `branding`, `protection`, `verified` or `native_apps`; `native_apps` is replaced whole. In `verified`, `signup_level` (`none`, `liveness` or `full_id`) asks for an identity check at sign-up, and `rules` ask for a step-up check (`liveness`, `selfie` or `full_id`) before a payout, a bank or contact change, a new device or a sign-in. That is how a returning user signs in with a selfie. These checks run verification workflows and can use Didit credits in a live application: say so before the change.
+- `didit_authentication_domain_update` with `action`: `set` (with `domain`) answers the DNS record to add, `verify` checks the DNS, `activate` switches sign-in to the domain once verified, and `delete` removes it. `set`, `activate` and `delete` need `confirm: true`, sent only after the person agreed to that exact action. Passkeys belong to their origin: after a domain change people enroll their passkeys again, so say that before `activate`.
+
 ## What good output looks like
 
 - A short recommended set of methods, with what each needs (Didit's test app on sandbox, the developer's own provider app on live).
@@ -70,6 +79,7 @@ With `sign_in_ui: "own"`, the app calls JSON endpoints instead of the hosted pag
 
 - Never turn a method on or off without the person's clear yes, and never say a change worked without reading it back with `didit_authentication_get`.
 - Never say a tool can turn Authentication itself on for an application; a person does that in the Didit console.
+- Never change the custom domain with `didit_authentication_domain_update` without the person's agreement to that exact action.
 - Never invent a method name, endpoint or setting value.
 - Never ask for credentials (password, API key, one-time code).
 - Never state prices. Link https://didit.me/pricing.
