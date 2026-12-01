@@ -20,7 +20,7 @@
     "jwt",
     "mcp"
   ],
-  "icon": "./assets/didit-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.didit.me/authentication/overview",
   "supportUrl": "https://help.didit.me",
   "privacyPolicyUrl": "https://didit.me/terms/privacy-policy",
