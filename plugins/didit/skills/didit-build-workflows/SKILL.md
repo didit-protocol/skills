@@ -66,7 +66,7 @@ Create or edit the questionnaire itself in didit-workspace-admin, then add a `QU
 
 ## Industry starting points
 
-For which steps a bank, a crypto business, an iGaming operator, a marketplace, a hiring team, a healthcare provider, a telco or an age-restricted product usually starts with, read references/industries.md. It is a starting point to discuss with the person, never a statement of what the law requires.
+For which steps a bank, a crypto business, an iGaming operator, a marketplace, a hiring team, a healthcare provider, a telco or an age-restricted product usually starts with, read references/industries.md. It is a starting point to discuss with the person, never a statement of what the law requires. Do not name a law, a regulator, a licence condition or a deadline from memory: only what `didit_compliance_requirements` or `didit_compliance_generate_workflow` returned, with its citation. Without a stored profile, say the obligations come from the customer's compliance team or from the compliance profile (section 5), and offer to start it.
 
 ## What good output looks like
 

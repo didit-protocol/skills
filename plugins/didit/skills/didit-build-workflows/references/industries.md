@@ -16,6 +16,6 @@ Starting points to discuss with the person, by industry. They are not legal advi
 How to use it:
 
 1. Ask what the product is, which countries it serves and whether users are people, companies or both.
-2. Propose the steps from the row, say which are optional, and let the person choose.
+2. Propose the steps from the row and the "Also consider" column, say which are optional, and let the person choose. Do not name laws, regulators or their rules from memory (see didit-build-workflows).
 3. Build with `didit_workflow_build_graph` (only the chosen steps), or, when the organization has a compliance profile, preview `didit_compliance_generate_workflow` and check the result with `didit_compliance_check_workflow`.
 4. Keep it a draft in a sandbox application first, run a test session (didit-verify-people), then publish after a clear yes.
