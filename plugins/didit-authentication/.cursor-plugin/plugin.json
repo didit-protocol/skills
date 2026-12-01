@@ -10,7 +10,7 @@
   "homepage": "https://docs.didit.me/authentication/overview",
   "repository": "https://github.com/didit-protocol/skills",
   "license": "MIT",
-  "logo": "assets/didit-icon.png",
+  "logo": ".claude-plugin/icon.png",
   "keywords": [
     "authentication",
     "sign-in",

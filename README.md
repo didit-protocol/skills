@@ -98,21 +98,9 @@ Or, with the marketplace already added: `/plugin install didit-api@didit`.
 
 #### Other install options
 
-##### Option 1: npx skills CLI
+##### Option 1: the skills CLI
 
-Install all skills at once:
-
-```bash
-npx skills add didit-protocol/skills
-```
-
-Or install a specific skill:
-
-```bash
-npx skills add didit-protocol/skills --skill didit-face-match
-```
-
-Works with Cursor, Claude Code, Codex, and OpenCode. The CLI auto-detects your agent and installs to the correct directory.
+If you use the open-source [skills CLI](https://skills.sh), add `didit-protocol/skills` as the source and pick all skills or a single one (for example `didit-face-match`). It auto-detects Cursor, Claude Code, Codex and OpenCode and installs to the right directory; see its documentation for the command.
 
 ##### Option 2: clone the repository
 
