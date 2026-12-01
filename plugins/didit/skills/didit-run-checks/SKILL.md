@@ -1,6 +1,6 @@
 ---
 name: didit-run-checks
-description: Runs one-off checks on a person with Didit, without a full verification flow. Use when the user says "sanctions check", "PEP check", "adverse media", "AML screen this name", "check this ID document", "proof of address", "validate against government databases", "compare these two faces", "face search", "liveness check", or "send a phone code" in their Didit account.
+description: Runs one-off checks on a person with Didit, without a full verification flow. Use when the user says "sanctions check", "PEP check", "adverse media", "AML screen this name", "check this ID document", "proof of address", "validate against government databases", "compare these two faces", "face search", "liveness check", "estimate their age from a selfie", or "send a phone code" in their Didit account.
 ---
 
 # Run one-off checks
@@ -36,6 +36,9 @@ On the hosted server, every file goes in a `<field>_base64` argument, as raw bas
 | `didit_verify_face_match` | `image_1_base64`, `image_2_base64` (order does not matter) |
 | `didit_verify_face_search` | `image_base64` (searches every enrolled face of the application) |
 | `didit_verify_passive_liveness` | `image_base64` (one selfie, no interaction) |
+| `didit_verify_age` | `image_base64` (one selfie; estimates the age and runs a passive liveness check), optional `age_estimation_decline_threshold`, `face_liveness_score_decline_threshold`, `vendor_data` |
+
+An age estimate is an estimate: report the estimated age and the liveness result as returned, and for someone near the age limit suggest a session with an ID document as the fallback (see didit-build-workflows for an age workflow).
 
 Use a file check only when your client can pass the real bytes of a file the person attached. Never ask the person to paste base64 text, and never make up image content.
 

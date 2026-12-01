@@ -52,12 +52,12 @@ You can install `didit` on its own or a focused plugin alongside it; they share 
 | didit-connect | Sign in, pick the organization and application, learn the rules every other skill follows |
 | didit-verify-people | Create KYC workflows and verification links, read decisions and why, test in sandbox |
 | didit-review-queue | Work sessions in review, approve or decline, add notes, manage cases |
-| didit-run-checks | Run a single check (AML, ID document, proof of address, database, face, liveness, phone code); email verification requires a session |
+| didit-run-checks | Run a single check (AML, ID document, proof of address, database, face, liveness, age, phone code); email verification requires a session |
 | didit-verify-businesses | Look companies up in official registries and run full KYB |
 | didit-monitor-transactions | Read flagged transactions, back-test and create rules, screen wallets |
 | didit-build-workflows | Edit workflows (branches, document rules), build them from the organization's regulations, publish, and industry starting points |
 | didit-reports | Analytics, credit balance, plan, billing details and receipts, and exports |
-| didit-workspace-admin | Members and roles, webhooks, lists, branding, questionnaires |
+| didit-workspace-admin | Members and roles, webhooks and resending missed deliveries, lists, branding, questionnaires |
 
 Checked on 2026-12-01 against the server release v5.1.91, as a customer account (organization owner): `https://mcp.didit.me/mcp/claude`, the endpoint this plugin connects to, lists 262 tools to a signed-in person (139 read, 86 write, 37 destructive). That is the full catalog of 280 without the 18 Travel Rule tools that change data, so Travel Rule work is read-only here. `?toolsets=core` lists 29 and `read_only=true` lists 139. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.
 
