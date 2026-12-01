@@ -2,7 +2,7 @@
 
 Use your Didit account from Claude, Codex or Cursor. After you sign in with your Didit account, you can ask in plain words to create verification links, read decisions and the reasons behind them, work the review queue and cases, screen names against sanctions and PEP lists, verify businesses, monitor transactions, and read analytics, balance and exports.
 
-The plugin connects your client to Didit's hosted MCP server (`https://mcp.didit.me/mcp`) and adds eight skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
+The plugin connects your client to Didit's hosted MCP server: in Claude it uses `https://mcp.didit.me/mcp/claude`, the same server as Didit's listing in the Claude directory (crypto tools are read-only there); Codex and Cursor use `https://mcp.didit.me/mcp`. It adds eight skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
 
 ## Install
 
@@ -32,7 +32,7 @@ codex plugin add didit@didit
 
 **Cursor:** install the Didit plugin from [github.com/didit-protocol/mcp](https://github.com/didit-protocol/mcp), or use this folder's `.cursor-plugin/plugin.json`.
 
-Already added the Didit server by hand (a custom connector or `claude mcp add`)? Keep it. The plugin uses the same server name, `didit`, and the same URL.
+Already connected Didit from the Claude directory? The plugin uses the same server, `https://mcp.didit.me/mcp/claude`. Added the server by hand with another URL (for example `claude mcp add` with `https://mcp.didit.me/mcp`)? Remove that entry, so Claude has one Didit server and the plugin's skills match its tools.
 
 ## Which Didit plugin should I install?
 
@@ -73,7 +73,7 @@ Run end to end on the live server on 2026-11-18 with this plugin in Claude Code,
 ## What this plugin does on your machine and where data goes
 
 - The plugin runs no code on your machine. It has no hooks, no scripts and no executable binaries (the only binary file is the icon image), and it sends nothing by itself.
-- It contains text instructions (the skills) and one entry that points your client at `https://mcp.didit.me/mcp`.
+- It contains text instructions (the skills) and one entry that points your client at Didit's hosted server (`https://mcp.didit.me/mcp/claude` in Claude, `https://mcp.didit.me/mcp` in Codex and Cursor).
 - When you ask for something, the assistant calls the Didit MCP server over HTTPS as you, after you sign in with OAuth ("Log in with Didit"). It acts with the permissions of your role. The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error. You sign in with OAuth, so the plugin never asks for your Didit password or an API key.
 - It reads data from your Didit account and writes back only the changes you approve.
 - Verification sessions, standalone checks, transactions and wallet screening: in a live application this can use your Didit credits. Sandbox applications are free to test in. The skills tell the assistant to say so and wait for your agreement before running anything billable in a live application. See https://didit.me/pricing.
@@ -85,7 +85,7 @@ Run end to end on the live server on 2026-11-18 with this plugin in Claude Code,
 
 ## Shorter tool list (optional)
 
-The plugins connect to the full server so they share one connection with any other Didit plugin or connector. For a shorter tool list, connect the `didit` server yourself to the URL for your plugin:
+The plugins connect to the full server so they share one connection with any other Didit plugin or connector. In Codex and Cursor, for a shorter tool list, connect the `didit` server yourself to the URL for your plugin. In Claude, keep the plugin's `https://mcp.didit.me/mcp/claude` connection: these shorter URLs are on the full server, outside the Claude directory listing.
 
 | Plugin | Shorter connection |
 |---|---|

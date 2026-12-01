@@ -237,7 +237,8 @@ plugins/didit-user-management/       ← focused plugin: 5 skills (didit-users-*
 plugins/didit-authentication/        ← focused plugin: 4 guidance skills (didit-auth-*), same MCP server
 plugins/didit/                       ← the didit plugin: hosted MCP server + 8 skills
 ├── .claude-plugin/plugin.json        (also .codex-plugin/ and .cursor-plugin/)
-├── .mcp.json                         https://mcp.didit.me/mcp
+├── .mcp.json                         https://mcp.didit.me/mcp/claude (Claude)
+├── .mcp.full.json                    https://mcp.didit.me/mcp (Codex, Cursor)
 ├── skills/                           didit-connect, didit-verify-people, didit-review-queue, didit-run-checks,
 │                                     didit-verify-businesses, didit-monitor-transactions, didit-reports, didit-workspace-admin
 └── tests/                            tool-catalog.json (MCP tool snapshot) + prompts.md; every plugin also has evals/

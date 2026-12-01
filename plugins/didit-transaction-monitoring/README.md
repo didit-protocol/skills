@@ -2,7 +2,7 @@
 
 For compliance and fraud teams. Use your Didit account from Claude, Codex or Cursor to search monitored transactions and see why they were flagged, build and back-test monitoring rules, screen crypto wallets, handle Travel Rule transfers with other VASPs, manage alert channels and webhooks, work cases, and review the AI Investigator queue.
 
-The plugin connects your client to Didit's hosted MCP server (`https://mcp.didit.me/mcp`) and adds seven skills that teach the assistant to pick the right application, to back-test before changing a rule, and to ask before any decision or billable screening.
+The plugin connects your client to Didit's hosted MCP server (`https://mcp.didit.me/mcp/claude` in Claude, the server of Didit's Claude directory listing; `https://mcp.didit.me/mcp` in Codex and Cursor) and adds seven skills that teach the assistant to pick the right application, to back-test before changing a rule, and to ask before any decision or billable screening.
 
 ## Which Didit plugin should I install?
 
@@ -62,7 +62,7 @@ Checked against the live server on 2026-11-18 with a customer account: 206 tools
 ## What this plugin does on your machine and where data goes
 
 - The plugin runs no code on your machine. It has no hooks, no scripts and no executable binaries (the only binary file is the icon image), and it sends nothing by itself.
-- It contains text instructions (the skills) and one entry that points your client at `https://mcp.didit.me/mcp`.
+- It contains text instructions (the skills) and one entry that points your client at Didit's hosted server (`https://mcp.didit.me/mcp/claude` in Claude, `https://mcp.didit.me/mcp` in Codex and Cursor).
 - When you ask for something, the assistant calls the Didit MCP server over HTTPS as you, after you sign in with OAuth ("Log in with Didit"). It acts with the permissions of your role. The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error. You sign in with OAuth, so the plugin never asks for your Didit password or an API key.
 - It reads data from your Didit account and writes back only the changes you approve.
 - Submitting transactions and screening wallets: in a live application this can use your Didit credits. Sandbox applications are free to test in. The skills tell the assistant to say so and wait for your agreement before running anything billable in a live application. See https://didit.me/pricing.
@@ -74,7 +74,7 @@ Checked against the live server on 2026-11-18 with a customer account: 206 tools
 
 ## Shorter tool list (optional)
 
-The plugins connect to the full server so they share one connection with any other Didit plugin or connector. For a shorter tool list, connect the `didit` server yourself to the URL for your plugin:
+The plugins connect to the full server so they share one connection with any other Didit plugin or connector. In Codex and Cursor, for a shorter tool list, connect the `didit` server yourself to the URL for your plugin. In Claude, keep the plugin's `https://mcp.didit.me/mcp/claude` connection: these shorter URLs are on the full server, outside the Claude directory listing.
 
 | Plugin | Shorter connection |
 |---|---|
