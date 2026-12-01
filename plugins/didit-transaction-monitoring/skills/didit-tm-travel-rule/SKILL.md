@@ -7,6 +7,8 @@ description: Runs Travel Rule compliance for crypto transfers in a Didit account
 
 Follow the rules of didit-tm-start first: call `didit_context_get`, pick the application and read sandbox or live from `mode`, never from its name. The hosted server lists 23 Travel Rule tools, such as `didit_travel_rule_get_settings`. When they are not in your tool list, reach them through the discovery tools if those are listed.
 
+On the Claude directory connector (`https://mcp.didit.me/mcp/claude`) Travel Rule is read-only: only the tools that read (get, list, search) are available, and every Travel Rule change is refused, also through the discovery tools. There, do not prepare or offer a change as if you could make it (a message, a counterparty VASP, an ownership confirmation, a transfer action, a settings, address book or questionnaire change): say it is done in the Didit console, and help with what can be read.
+
 A Travel Rule transfer lives on a Didit transaction: the tools that act on one take `transaction_id`, the Didit transaction UUID. Find it with `didit_transaction_search` or read it with `didit_transaction_get` (see didit-tm-transactions). Outbound transfers start when a transaction is submitted; in a live application this can use your Didit credits (see didit-tm-transactions). Never state a price: link https://didit.me/pricing.
 
 ## 1. Settings

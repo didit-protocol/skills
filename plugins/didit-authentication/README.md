@@ -43,7 +43,7 @@ codex plugin add didit-authentication@didit
 
 **Cursor:** use this folder's `.cursor-plugin/plugin.json`.
 
-Already added the Didit server by hand, or installed the `didit` plugin? Keep it. This plugin uses the same server name, `didit`, and the same URL, so your client keeps one connection.
+Installed the `didit` plugin too? Keep it: all four Didit plugins use the same server name, `didit`, and the same URL per client, so your client keeps one connection. Added the Didit server by hand? In Claude the plugins use `https://mcp.didit.me/mcp/claude`, the server of Didit's Claude directory listing. If you added Didit by hand with the plain `https://mcp.didit.me/mcp` URL, remove that entry so Claude keeps one Didit server whose tools match the skills. If you added it on purpose with `read_only=true` or a toolset, keep your entry and turn off the plugin's `didit` server in `/mcp` instead, so you keep the narrower access. In Codex and Cursor the plugins use `https://mcp.didit.me/mcp`: a hand-added entry with that URL can stay.
 
 ## Skills
 

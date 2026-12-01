@@ -82,7 +82,7 @@ After installing any of the four MCP plugins (`didit`, `didit-transaction-monito
 - **Codex:** `codex plugin marketplace add didit-protocol/skills` then `codex plugin add <name>@didit`, where `<name>` is one of the four MCP plugins. `didit-api` is listed for Claude only.
 - **Cursor:** install the Cursor plugin from [github.com/didit-protocol/mcp](https://github.com/didit-protocol/mcp), or point Cursor at the `.cursor-plugin/plugin.json` file inside the plugin folder.
 
-Already added the Didit server by hand (custom connector or `claude mcp add`)? Keep it: the plugins use the same server name `didit` and URL.
+Already added the Didit server by hand (custom connector or `claude mcp add`)? In Claude the plugins use `https://mcp.didit.me/mcp/claude`, the server of Didit's Claude directory listing. If you added Didit by hand with the plain `https://mcp.didit.me/mcp` URL, remove that entry so Claude keeps one Didit server whose tools match the skills. If you added it on purpose with `read_only=true` or a toolset, keep your entry and turn off the plugin's `didit` server in `/mcp` instead, so you keep the narrower access. In Codex and Cursor the plugins use `https://mcp.didit.me/mcp`: a hand-added entry with that URL can stay.
 
 ### Developer skills for the REST API
 

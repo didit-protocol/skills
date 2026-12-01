@@ -742,6 +742,11 @@ class ManifestTests(TreeCase):
                 for host in (codex, cursor):
                     self.assertTrue((base / host["skills"]).is_dir())
                     self.assertTrue((base / host["mcpServers"]).is_file())
+                    # Codex and Cursor are outside the Claude directory: they keep the full server.
+                    server = load_json(base / host["mcpServers"])["mcpServers"]["didit"]
+                    self.assertEqual((server["type"], server["url"]), ("http", "https://mcp.didit.me/mcp"))
+                claude_server = load_json(base / claude["mcpServers"])["mcpServers"]["didit"]
+                self.assertEqual((claude_server["type"], claude_server["url"]), ("http", "https://mcp.didit.me/mcp/claude"))
                 for key in ("composerIcon", "logo"):
                     self.assertTrue((base / codex["interface"][key]).is_file(), key)
                 self.assertTrue((base / cursor["logo"]).is_file())
