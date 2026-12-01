@@ -1,6 +1,6 @@
 ---
 name: didit-tm-travel-rule
-description: Reads Travel Rule compliance for crypto transfers in a Didit account, read-only (settings, VASP directory, counterparty contacts, wallet address book, ownership proofs, transfers, messages, networks, the questionnaire, sandbox scenarios). Use when the user mentions the Travel Rule with Didit, says "find a VASP", "counterparty VASP", "travel address", "which wallets are in our address book", "UNCONFIRMED_OWNERSHIP", "list our Travel Rule transfers", "messages from the other exchange", "which networks can we use", or "due-diligence questionnaire status". Changes to transfers, wallets, contacts, messages, networks or settings are made in the Didit console.
+description: Reads Travel Rule data for crypto transfers in a Didit account, read-only (settings, VASP directory, contacts, wallet address book, ownership proofs, transfers, messages, networks, questionnaire, sandbox scenarios). Use when the user mentions the Travel Rule with Didit, says "find a VASP", "counterparty VASP", "travel address", "UNCONFIRMED_OWNERSHIP", "list our Travel Rule transfers", "messages from the other exchange" or "which networks can we use". Changes are made in the Didit console.
 ---
 
 # Travel Rule (read-only)
@@ -56,7 +56,7 @@ A Travel Rule transfer lives on a Didit transaction: the tools that read one tak
 
 ## Do not
 
-- Never call or invent a tool that changes Travel Rule data, and never create a transaction in the `travel_rule` category from this connector.
+- Never call or invent a tool that changes Travel Rule data, and never create a Travel Rule transfer from this connector.
 - Never ask for credentials (password, API key, one-time code).
 - Never fall back to raw HTTP calls (curl/REST) for a console task.
 - Never invent a VASP id, wallet address, transaction id or questionnaire answer.
