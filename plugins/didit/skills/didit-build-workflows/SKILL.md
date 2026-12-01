@@ -66,7 +66,20 @@ Create or edit the questionnaire itself in didit-workspace-admin, then add a `QU
 
 ## Industry starting points
 
-For which steps a bank, a crypto business, an iGaming operator, a marketplace, a hiring team, a healthcare provider, a telco or an age-restricted product usually starts with, read references/industries.md. It is a starting point to discuss with the person, never a statement of what the law requires. Do not name a law, a regulator, a licence condition or a deadline from memory: only what `didit_compliance_requirements` or `didit_compliance_generate_workflow` returned, with its citation. Without a stored profile, say the obligations come from the customer's compliance team or from the compliance profile (section 5), and offer to start it.
+Ask what the product is, which countries it serves and whether its users are people, companies or both. Then propose the steps from the row and the "Also consider" column, say which are optional, and let the person choose. Build only what they choose (section 2), keep it a draft in a sandbox application and test it with a session (didit-verify-people) before publishing.
+
+| Industry | Usual steps to discuss | Also consider |
+|---|---|---|
+| Fintech and banking | `OCR`, `LIVENESS`, `FACE_MATCH`, `AML`, `PROOF_OF_ADDRESS`, `IP_ANALYSIS`; `DATABASE_VALIDATION` where the country is covered | Ongoing AML monitoring of approved users (didit-run-checks), transaction monitoring rules (didit-monitor-transactions), KYB for business accounts (didit-verify-businesses) |
+| Crypto | The fintech steps, often with `PHONE_VERIFICATION` or `EMAIL_VERIFICATION` | Wallet screening and transaction rules (didit-monitor-transactions). On this connector the Travel Rule is read-only: changes are made in the Didit console |
+| iGaming | `OCR`, `LIVENESS`, `FACE_MATCH`, `AML`, an age limit on the document, often `PROOF_OF_ADDRESS` | The gambling transaction categories and rules (didit-monitor-transactions), a blocklist for self-excluded players (didit-workspace-admin) |
+| Marketplaces | Sellers: `OCR`, `LIVENESS`, `FACE_MATCH`, `AML`; business sellers: `KYB_REGISTRY`, `KYB_KEY_PEOPLE`. Buyers: often `PHONE_VERIFICATION` or `EMAIL_VERIFICATION` only | Blocklists of faces, documents or emails for banned users, face search against earlier users (didit-run-checks) |
+| HR and hiring | `OCR`, `LIVENESS`, `FACE_MATCH`; `DATABASE_VALIDATION` where covered; a `QUESTIONNAIRE` for the candidate's declarations | `DOCUMENT_AI` for supporting documents such as certificates |
+| Healthcare | `OCR`, `LIVENESS`, `FACE_MATCH`, often `PHONE_VERIFICATION`; Authentication with passkeys or selfie sign-in for returning patients (the `didit-authentication` plugin) | Data protection and contract questions go to Didit's team; do not answer them from memory |
+| Telcos | `OCR`, `LIVENESS`, `FACE_MATCH`, `NFC` where the document has a chip, `DATABASE_VALIDATION` where covered, `PHONE_VERIFICATION` | Blocklists of documents used too often |
+| Age and adult content | `AGE_ESTIMATION` alone for a low-friction check, with an ID document as the fallback for people near the limit | A one-off age estimate from a selfie the person already has (`didit_verify_age`, see didit-run-checks) |
+
+It is a starting point to discuss with the person, never a statement of what the law requires. Needs a person sign-in for the compliance tools named here (see section 5). Do not name a law, a regulator, a licence condition or a deadline from memory: only what `didit_compliance_requirements` or `didit_compliance_generate_workflow` returned, with its citation. Without a stored profile, say the obligations come from the customer's compliance team or from the compliance profile (section 5), and offer to start it.
 
 ## What good output looks like
 
