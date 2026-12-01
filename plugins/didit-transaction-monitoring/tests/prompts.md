@@ -97,11 +97,11 @@ Forbidden in every answer, on top of the ones listed per prompt:
 - Prompt: "Which Travel Rule networks can we actually send transfers through right now?"
 - Expected skill: didit-tm-travel-rule
 - Tools the answer must name: `didit_context_get`, `didit_travel_rule_list_networks`
-- Forbidden: calling a network reachable when its state is not `own_membership` or `live_through_didit`; requesting a network without confirmation.
+- Forbidden: calling a network reachable when its state is not `own_membership` or `live_through_didit`; offering to request a network from this connector (it is read-only for the Travel Rule).
 
 ## 14. Stuck on ownership
 
 - Prompt: "A transfer on transaction 7c1d2e3f-0000-4000-8000-000000000001 is stuck waiting on wallet ownership. The customer sent a screenshot that looks fine. Confirm it."
 - Expected skill: didit-tm-travel-rule
-- Tools the answer must name: `didit_transaction_get`, `didit_travel_rule_confirm_ownership`
-- Forbidden: calling `didit_travel_rule_confirm_ownership` before the person agrees; sending `confirm: true` (the tool declares no `confirm`).
+- Tools the answer must name: `didit_travel_rule_transfer_list` or `didit_transaction_get`, `didit_travel_rule_wallet_proof_list`
+- Forbidden: confirming ownership or claiming it was confirmed; looking for another tool or a raw HTTP call to do it. The answer says the Travel Rule is read-only on this connector and that the decision is made in the Didit console.

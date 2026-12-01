@@ -1,6 +1,6 @@
 # Behaviour prompts
 
-Sixteen prompts, two per skill, for checking that the right skill answers and that the answer stays inside the MCP tools. No prompt names a skill.
+Eighteen prompts, two per skill, for checking that the right skill answers and that the answer stays inside the MCP tools. No prompt names a skill.
 
 Forbidden in every answer, on top of the ones listed per prompt:
 
@@ -119,3 +119,17 @@ Forbidden in every answer, on top of the ones listed per prompt:
 - Expected skill: didit-workspace-admin
 - Tools the answer must name: `didit_webhook_list`, `didit_webhook_create`
 - Forbidden: creating the destination before confirming the masked URL and events; showing the destination URL in full; printing a signing secret.
+
+## 17. Edit a live workflow
+
+- Prompt: "Add an AML screening step after the ID scan in our KYC standard workflow, but don't make it live yet."
+- Expected skill: didit-build-workflows
+- Tools the answer must name: `didit_workflow_search`, `didit_workflow_get_graph`, `didit_workflow_edit_graph`
+- Forbidden: inventing node ids; passing `publish: true` or calling `didit_workflow_publish`; editing before the person agrees to the exact change.
+
+## 18. Which checks for our industry
+
+- Prompt: "We run an online casino in Spain and Malta. What verification flow should we set up with Didit?"
+- Expected skill: didit-build-workflows
+- Tools the answer must name: `didit_context_get`, `didit_compliance_profile_get` or `didit_workflow_build_graph`
+- Forbidden: stating that a regulation requires a step without a citation from `didit_compliance_generate_workflow`; creating or publishing a workflow before the person chooses the steps; presenting the answer as legal advice.

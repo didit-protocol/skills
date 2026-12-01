@@ -1,6 +1,6 @@
 {
   "name": "didit",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Run identity checks from chat: verify people and businesses, review sessions and cases, screen names and wallets, monitor transactions and read reports in your Didit account.",
   "author": {
     "name": "Didit",
@@ -29,8 +29,8 @@
       "Create a verification link for a new customer",
       "Show me the sessions waiting for review"
     ],
-    "composerIcon": "./assets/didit-icon.png",
-    "logo": "./assets/didit-icon.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
     "screenshots": []
   }
 }

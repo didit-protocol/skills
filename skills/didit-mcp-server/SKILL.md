@@ -10,7 +10,7 @@ description: >
   read-only mode; and having an agent act in the Didit Business Console: workflows, sessions,
   standalone checks, users, transactions and rules, Travel Rule, lists, cases, webhooks, reports and billing.
   Covers scopes, roles, confirmations and file inputs.
-version: 1.2.0
+version: 1.2.1
 metadata:
   openclaw:
     requires:
@@ -26,10 +26,10 @@ metadata:
 
 ## Overview
 
-The Didit MCP server lets an MCP client call the Didit platform through tools. It is read-and-write: agents can create sessions, change workflows, update statuses and delete data. Facts and counts below are for server version 5.1.67 (`@didit-protocol/mcp-server@5.1.67`).
+The Didit MCP server lets an MCP client call the Didit platform through tools. It is read-and-write: agents can create sessions, change workflows, update statuses and delete data. Tool counts below are for server release 5.1.91 (2026-12-01); other facts were checked on 5.1.67 (`@didit-protocol/mcp-server@5.1.67`).
 
 **Key facts:**
-- Hosted endpoint: `https://mcp.didit.me/mcp` (Streamable HTTP, stateless). `GET https://mcp.didit.me/healthz` returns the server status, its version and the `features` it supports (for example `toolsets`, `read_only`, `api_key`).
+- Hosted endpoint: `https://mcp.didit.me/mcp` (Streamable HTTP, stateless). The Didit connector in the Claude directory (https://claude.ai/directory/didit) and the Didit plugins use `https://mcp.didit.me/mcp/claude`: the same catalog without the Travel Rule tools that change data, so Travel Rule work is read-only there, and it accepts only a person's sign-in (an API key connects to `/mcp`). `GET https://mcp.didit.me/healthz` returns the server status, its version and the `features` it supports (for example `toolsets`, `read_only`, `api_key`).
 - Two ways to connect:
   - **Log in with Didit** (OAuth 2.1 with PKCE, the default and recommended path): the server acts as the signed-in person, across every organization and application they belong to, with their console role permissions.
   - **Application API key** (headless agents and CI with no person present): the connection is that one application, with the key's own access. See Connect with an API key.
@@ -115,7 +115,7 @@ In Claude Code, the Didit plugin bundles the server connection and these skills:
 | Client | Setup |
 |---|---|
 | Claude Code | `claude mcp add --transport http didit https://mcp.didit.me/mcp`, then run `/mcp` in Claude Code to sign in |
-| claude.ai and Claude Desktop | **Settings > Connectors > Add custom connector**, name `Didit`, URL `https://mcp.didit.me/mcp`, then **Connect**. Pre-filled link: `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Didit&connectorUrl=https://mcp.didit.me/mcp`. Guide: https://docs.didit.me/integration/mcp/claude |
+| claude.ai and Claude Desktop | Add **Didit** from the Claude directory (https://claude.ai/directory/didit), which connects to `https://mcp.didit.me/mcp/claude`. For the full catalog including Travel Rule changes: **Settings > Connectors > Add custom connector**, name `Didit`, URL `https://mcp.didit.me/mcp`, then **Connect**. Pre-filled link: `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Didit&connectorUrl=https://mcp.didit.me/mcp`. Guide: https://docs.didit.me/integration/mcp/claude |
 | ChatGPT | Guide: https://docs.didit.me/integration/mcp/chatgpt |
 | OpenAI Codex | `codex mcp add didit --url https://mcp.didit.me/mcp`. Guide: https://docs.didit.me/integration/mcp/codex |
 | Cursor | `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project), see below. Guide: https://docs.didit.me/integration/mcp/cursor |
@@ -263,7 +263,7 @@ Clone https://github.com/didit-protocol/mcp at a release tag, `npm install && np
 
 Tool names start with `didit_`. Annotations mark each tool read-only, write or destructive (`readOnlyHint`, `destructiveHint`). Whether a client asks before running a destructive tool depends on the client and its settings; the server does not prompt. Get the human's approval yourself (see Confirmations).
 
-**Coverage (v5.1.67):** 206 tools for a signed-in person on the hosted server as of 2026-11-18 (97 read, 75 write, 34 destructive); 178 on an API key connection; the open-source build lists 167. The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error. The hosted server adds Travel Rule (23 tools), Compliance (9), Marketplace (3), Networks (3) and `didit_transaction_sdk_token`, and every tool the two share takes the same arguments. A local stdio server of the open-source build also offers the 7 account sign-in tools (`didit_account_register`, `_verify_email`, `_resend_otp`, `_login`, `_verify_2fa`, `_device_login_start`, `_device_login_poll`). `didit_org_top_up` and `didit_org_reveal_application_api_key` are local server only; on the hosted server a new key is created with `didit_org_create_api_key`, and credit is added in the Didit console. With `?toolsets=core` the list is 29 tools (27 on an API key connection); with `read_only=true`, 97 (81).
+**Coverage (v5.1.91, 2026-12-01):** 280 tools for a signed-in person on `https://mcp.didit.me/mcp` (139 read, 95 write, 46 destructive); 251 on an API key connection; 262 on `https://mcp.didit.me/mcp/claude` (the 18 Travel Rule tools that change data are left out, and `didit_transaction_create` takes no Travel Rule details there). The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error. The hosted server adds Travel Rule (29 tools, 11 of them reads), Compliance (9), Marketplace (3), Networks (5) and `didit_transaction_sdk_token` (listed only to an API key connection), and every tool the two share takes the same arguments. A local stdio server of the open-source build also offers the 7 account sign-in tools (`didit_account_register`, `_verify_email`, `_resend_otp`, `_login`, `_verify_2fa`, `_device_login_start`, `_device_login_poll`). `didit_org_top_up` and `didit_org_reveal_application_api_key` are local server only; on the hosted server a new key is created with `didit_org_create_api_key`, and credit is added in the Didit console. With `?toolsets=core` the list is 29 tools (27 on an API key connection); with `read_only=true`, 139 (121).
 
 | Group | Main tools |
 |---|---|
@@ -279,7 +279,7 @@ Tool names start with `didit_`. Annotations mark each tool read-only, write or d
 | Reports and audit log | `didit_report_list`, `_get`, `_get_download_url`, `_export`, `didit_audit_log_list` |
 | Account and organization | `didit_org_list`, `_list_applications`, `_get_application` (API key masked), `_list_members`, `_invite_member`, `_update_member`, `_remove_member`, `_list_roles`, `_list_api_keys` (values redacted), `_create_api_key` (one scoped key per connected app and application; the secret is returned once) |
 | Billing | `didit_org_get_balance`, `didit_billing_get_plan`, `_quote_plan`, `_list_payment_methods`, `_list_receipts`, `_get_details`, `_update_details` |
-| Travel Rule (hosted) | `didit_travel_rule_get_settings`, `_update_settings`, `_search_vasps`, `_get_vasp`, `_list_counterparty_contacts`, `_add_counterparty_contact`, `_delete_counterparty_contact`, `_list_wallet_addresses`, `_add_wallet_address`, `_update_wallet_address`, `_delete_wallet_address`, `_confirm_ownership`, `_list_messages`, `_send_message`, `_transfer_action`, `_set_counterparty_vasp`, `_list_networks`, `_request_network`, `_get_network_questionnaire`, `_update_network_questionnaire`, `_submit_network_questionnaire`, `_get_sandbox_scenarios`, `_trigger_test_inbound` |
+| Travel Rule (hosted; on `/mcp/claude` only the reads: get, search, list) | `didit_travel_rule_get_settings`, `_update_settings`, `_search_vasps`, `_get_vasp`, `_list_counterparty_contacts`, `_add_counterparty_contact`, `_delete_counterparty_contact`, `_list_wallet_addresses`, `_add_wallet_address`, `_update_wallet_address`, `_delete_wallet_address`, `_confirm_ownership`, `_list_messages`, `_send_message`, `_transfer_action`, `_set_counterparty_vasp`, `_list_networks`, `_request_network`, `_get_network_questionnaire`, `_update_network_questionnaire`, `_submit_network_questionnaire`, `_get_sandbox_scenarios`, `_trigger_test_inbound` |
 | Compliance (hosted) | `didit_compliance_requirements`, `_profile_get`, `_profile_set`, `_interview_next`, `_generate_workflow`, `_check_workflow`, `_analyze_documents`, `_document_analysis_get`, `_document_analysis_save_drafts` |
 | Marketplace (hosted) | `didit_marketplace_list_catalog`, `_list_connections`, `_request_integration` |
 | Networks (hosted) | `didit_network_list`, `_get`, `_membership_get` |

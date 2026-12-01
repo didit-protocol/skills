@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_SKILLS = [
     "didit-connect",
     "didit-verify-people",
+    "didit-build-workflows",
     "didit-review-queue",
     "didit-run-checks",
     "didit-verify-businesses",
@@ -94,13 +95,41 @@ DISCOVERY = {"didit_tool_search", "didit_tool_describe", "didit_tool_call_read",
 # and the Flutter Authentication package.
 NOT_TOOLS = {"didit_internal_id", "didit_internal_id_list", "didit_auth", "didit_network", "didit_test"}
 AUTHENTICATION_SETUP_TOOLS = {
+    "didit_authentication_configuration_update",
+    "didit_authentication_domain_update",
     "didit_authentication_get",
     "didit_authentication_method_set",
     "didit_authentication_settings_get",
     "didit_authentication_settings_update",
     "didit_authentication_onboarding_get",
     "didit_authentication_onboarding_update",
+    "didit_authentication_section_get",
+    "didit_authentication_section_update",
 }
+# The Travel Rule tools that change data: the Claude directory endpoint (/mcp/claude, the one the plugins
+# connect to) does not list them (mcp-server catalog-profiles.ts CLAUDE_REMOVED_TOOLS). No plugin text may
+# name one, and none may offer the `travel_rule` transaction category or `travel_rule_details` it removes.
+CLAUDE_REMOVED_TOOLS = {
+    "didit_travel_rule_transfer_action",
+    "didit_travel_rule_confirm_ownership",
+    "didit_travel_rule_wallet_proof_update",
+    "didit_travel_rule_update_settings",
+    "didit_travel_rule_add_wallet_address",
+    "didit_travel_rule_update_wallet_address",
+    "didit_travel_rule_delete_wallet_address",
+    "didit_travel_rule_set_counterparty_vasp",
+    "didit_travel_rule_vasp_decision_set",
+    "didit_travel_rule_send_message",
+    "didit_travel_rule_user_link_create",
+    "didit_travel_rule_trigger_test_inbound",
+    "didit_travel_rule_vasp_screening_create",
+    "didit_travel_rule_add_counterparty_contact",
+    "didit_travel_rule_delete_counterparty_contact",
+    "didit_travel_rule_request_network",
+    "didit_travel_rule_update_network_questionnaire",
+    "didit_travel_rule_submit_network_questionnaire",
+}
+TRAVEL_RULE_CREATION = re.compile(r"`travel_rule`(?! category here)|\btravel_rule_details\b")
 
 
 def load_json(path: Path):
@@ -225,13 +254,14 @@ def mcp_problems(base: Path) -> list[str]:
             problems.append(f"{name}: variable substitution is not allowed")
         if any(key in server for key in ("command", "args")):
             problems.append(f"{name}: a remote server entry must not launch a command")
-    if servers.get("didit", {}).get("url") != "https://mcp.didit.me/mcp":
-        problems.append("didit url must be https://mcp.didit.me/mcp")
+    if servers.get("didit", {}).get("url") != "https://mcp.didit.me/mcp/claude":
+        problems.append("didit url must be https://mcp.didit.me/mcp/claude (the Claude directory listing)")
     return problems
 
 
 # Tools whose schema declares `confirm`. Kept by hand so a catalog change is noticed here.
 CONFIRM_TOOLS = {
+    "didit_authentication_domain_update",
     "didit_bank_link_create",
     "didit_bank_renewal_create",
     "didit_case_manage",
@@ -241,11 +271,23 @@ CONFIRM_TOOLS = {
     "didit_investigator_question_answer",
     "didit_investigator_question_dismiss",
     "didit_investigator_rereview",
+    "didit_kyb_party_update",
+    "didit_monitoring_update",
+    "didit_network_update",
     "didit_org_create_api_key",
+    "didit_session_aml_update",
     "didit_session_batch_delete",
     "didit_session_delete",
+    "didit_session_feature_override_update",
+    "didit_session_manage_import",
+    "didit_travel_rule_user_link_create",
+    "didit_travel_rule_vasp_decision_set",
+    "didit_travel_rule_vasp_screening_create",
+    "didit_travel_rule_wallet_proof_update",
     "didit_vendor_business_delete",
+    "didit_vendor_user_create",
     "didit_vendor_user_delete",
+    "didit_verify_fraud_check",
 }
 # A sentence about getting the person's agreement (checked with backticked spans removed).
 AGREEMENT = re.compile(
@@ -287,7 +329,7 @@ ROLE_REFUSAL_RULE = "refused with `forbidden` (sometimes `missing_scope`)"
 RECONNECT_RULE = "After a role change the person must reconnect Didit"
 # Recipes whose person-only tools need a note in the same section.
 PERSON_ONLY_SKILLS = {
-    "didit": ["didit-workspace-admin", "didit-reports"],
+    "didit": ["didit-workspace-admin", "didit-reports", "didit-build-workflows"],
     "didit-user-management": ["didit-users-team"],
 }
 PERSON_SIGN_IN_NOTE = "Needs a person sign-in"
@@ -580,6 +622,12 @@ def arg_pair_problems(text: str, props: dict[str, set[str]]) -> list[str]:
     return problems
 
 
+def claude_profile_problems(text: str) -> list[str]:
+    """Lines that offer what /mcp/claude removes from `didit_transaction_create`: the `travel_rule` category."""
+    return [f"line {n}: offers a Travel Rule transfer: {line.strip()[:120]}"
+            for n, line in enumerate(text.split("\n"), 1) if TRAVEL_RULE_CREATION.search(line)]
+
+
 def readme_problems(text: str) -> list[str]:
     return [why for pattern, why in README_FORBIDDEN if pattern.search(text)]
 
@@ -731,7 +779,7 @@ class ManifestTests(TreeCase):
                     self.assertEqual(claude[key], codex[key], key)
                     self.assertEqual(claude[key], cursor[key], key)
                 self.assertEqual(claude["name"], base.name)
-                self.assertEqual(claude["version"], "1.1.2")
+                self.assertEqual(claude["version"], "1.2.0")
                 self.assertTrue(claude.get("displayName"))
                 self.assertLessEqual(len(claude["description"]), 200)
                 self.assertEqual(claude["license"], "MIT")
@@ -764,7 +812,7 @@ class ManifestTests(TreeCase):
             with self.subTest(plugin=name):
                 entry = entries[name]
                 self.assertEqual(entry["source"], f"./plugins/{name}")
-                self.assertEqual(entry["version"], "1.1.2")
+                self.assertEqual(entry["version"], "1.2.0")
                 manifest = load_json(self.t.plugins / name / ".claude-plugin" / "plugin.json")
                 self.assertEqual(entry["description"], manifest["description"])
                 self.assertTrue(entry.get("category"))
@@ -823,8 +871,8 @@ class SkillTests(TreeCase):
                     self.assertIn("## Do not", text)
                     self.assertIn("https://didit.me/pricing", text)
 
-    def test_didit_has_eight_skills(self):
-        self.assertEqual(len(PLUGIN_SKILLS), 8)
+    def test_didit_has_nine_skills(self):
+        self.assertEqual(len(PLUGIN_SKILLS), 9)
 
     def test_skill_names_unique_across_repo(self):
         rest = {p.parent.name for p in self.t.rest.glob("*/SKILL.md")}
@@ -1021,7 +1069,7 @@ class SkillTests(TreeCase):
                       "a new key is created with `didit_org_create_api_key`, and credit is added in the Didit console.", text)
         self.assertNotIn("is listed on the hosted server", text)
         self.assertIn(ROLE_SENTENCE, text)
-        self.assertIn("178 on an API key connection", text)
+        self.assertIn("251 on an API key connection", text)
         self.assertNotIn("208", text)
 
     def test_local_only_tools_are_named_only_as_local(self):
@@ -1071,20 +1119,36 @@ class SkillTests(TreeCase):
         read_only = profiles["all_read_only"]["tools"]
         core = {tool["name"] for tool in profiles["core"]["tools"]}
         self.assertTrue(read_only, "all_read_only is empty")
-        # The hosted server as measured on 2026-11-23 (v5.1.82) with a new customer account (organization owner, not staff).
-        self.assertEqual(len(full), 233)
+        # The server release v5.1.91 (2026-12-01) with a new customer account (organization owner, not staff).
+        self.assertEqual(len(full), 280)
         self.assertEqual(len(core), 29)
-        self.assertEqual(len(read_only), 113)
+        self.assertEqual(len(read_only), 139)
         expected = {
-            "all": (233, 113, 85, 35),
+            "all": (280, 139, 95, 46),
             "core": (29, 22, 3, 4),
-            "all_read_only": (113, 113, 0, 0),
-            "api_key_all": (199, 94, 73, 32),
+            "all_read_only": (139, 139, 0, 0),
+            "api_key_all": (251, 121, 87, 43),
             "api_key_core": (27, 21, 3, 3),
-            "api_key_read_only": (94, 94, 0, 0),
+            "api_key_read_only": (121, 121, 0, 0),
         }
-        self.assertEqual(set(profiles), set(expected))
+        self.assertEqual(set(profiles), set(expected) | {"claude"})
+        # /mcp/claude, the endpoint the plugins connect to, is stored as names only (the file size limit):
+        # the full catalog minus the Travel Rule write tools, and `didit_transaction_create` without
+        # `travel_rule_details`.
+        claude = profiles["claude"]
+        self.assertEqual(set(claude["removed"]), CLAUDE_REMOVED_TOOLS)
+        self.assertEqual(claude["added"], [])
+        self.assertEqual(claude["removed_properties"], {"didit_transaction_create": ["travel_rule_details"]})
+        self.assertTrue(CLAUDE_REMOVED_TOOLS <= set(full))
+        kept = [tool for name, tool in full.items() if name not in CLAUDE_REMOVED_TOOLS]
+        counts = tuple(sum(tool["type"] == kind for tool in kept) for kind in ("read", "write", "destructive"))
+        self.assertEqual((claude["total"], claude["read"], claude["write"], claude["destructive"]), (len(kept), *counts))
+        self.assertEqual((claude["total"], claude["read"]), (262, 139), "the claude profile drops only writes")
+        for name in CLAUDE_REMOVED_TOOLS:
+            self.assertNotEqual(full[name]["type"], "read", name)
         for name, profile in profiles.items():
+            if name == "claude":
+                continue
             with self.subTest(profile=name):
                 types = [tool["type"] for tool in profile["tools"]]
                 counts = (len(types), types.count("read"), types.count("write"), types.count("destructive"))
@@ -1094,18 +1158,21 @@ class SkillTests(TreeCase):
                 self.assertEqual(names & set(LOCAL_ONLY_TOOLS), set(), "a local-only tool is listed")
                 self.assertEqual([n for n in names if n.startswith("didit_staff")], [], "staff-only tools in the catalog")
         api_key = {tool["name"] for tool in profiles["api_key_all"]["tools"]}
-        self.assertTrue(api_key <= set(full))
+        # Since v5.1.91 the SDK token tool answers only an application API key (KEY_ONLY_TOOLS).
+        self.assertEqual(api_key - set(full), {"didit_transaction_sdk_token"})
         person_only = set(full) - api_key
-        self.assertEqual(len(person_only), 34)
-        # The profile's key is the application's own key, which Authentication setup refuses by design (only a
-        # named key with the authentication scope may set it up), so the server lists no setup tool for it.
-        self.assertTrue(AUTHENTICATION_SETUP_TOOLS <= person_only)
+        self.assertEqual(len(person_only), 30)
+        # The profile's key is the application's primary key (full access). Since v5.1.91 a key with full access,
+        # or with the authentication scope the operation needs, may set Authentication up, so the server lists
+        # the setup tools for it.
+        self.assertTrue(AUTHENTICATION_SETUP_TOOLS <= api_key)
         for name in ("didit_org_list_members", "didit_org_create_api_key", "didit_billing_get_plan",
                      "didit_compliance_requirements", "didit_audit_log_list", "didit_workflow_build_graph"):
             self.assertIn(name, person_only)
         self.assertIn("didit_org_get_balance", api_key)
         travel = {n for n in full if n.startswith("didit_travel_rule_")}
-        self.assertEqual(len(travel), 23)
+        self.assertEqual(len(travel), 29)
+        self.assertEqual(len(travel - CLAUDE_REMOVED_TOOLS), 11)
         for tool in read_only:
             with self.subTest(tool=tool["name"]):
                 self.assertEqual(tool["type"], "read")
@@ -1116,7 +1183,7 @@ class SkillTests(TreeCase):
         self.assertEqual({tool["name"] for tool in read_only} & DISCOVERY, set(), "discovery tools appear on all_read_only")
         self.assertEqual(set(full) & DISCOVERY, set(), "discovery tools appear when every toolset loads")
         for name, profile in profiles.items():
-            names = [tool["name"] for tool in profile["tools"]]
+            names = [tool["name"] for tool in profile.get("tools", [])] or profile["removed"]
             self.assertEqual(len(names), len(set(names)), f"duplicate tools in {name}")
 
     def test_read_only_and_discovery_wording(self):
@@ -1213,12 +1280,13 @@ class SkillTests(TreeCase):
         profiles = self.t.catalog()["profiles"]
         full = {tool["name"]: tool for tool in profiles["all"]["tools"]}
         read_only = {tool["name"] for tool in profiles["all_read_only"]["tools"]}
-        # The hosted server sets up Didit Authentication with these six tools (v5.1.78 and later).
+        # The hosted server sets up Didit Authentication with these ten tools (v5.1.91 and later).
         setup = {name for name in full if name.startswith("didit_authentication_")}
         self.assertEqual(setup, AUTHENTICATION_SETUP_TOOLS)
         self.assertEqual(
             {name for name in setup if full[name]["type"] == "read"},
-            {"didit_authentication_get", "didit_authentication_settings_get", "didit_authentication_onboarding_get"},
+            {"didit_authentication_get", "didit_authentication_settings_get", "didit_authentication_onboarding_get",
+             "didit_authentication_section_get"},
         )
         self.assertEqual(setup & read_only, {name for name in setup if full[name]["type"] == "read"})
         core = {tool["name"] for tool in profiles["core"]["tools"]}
@@ -1230,6 +1298,21 @@ class SkillTests(TreeCase):
         readme = (self.t.plugins / "didit-authentication" / "README.md").read_text(encoding="utf-8").lower()
         self.assertIn("turning authentication itself on for an application", readme)
         self.assertNotIn("has no tools that configure authentication", readme)
+
+    def test_no_tool_the_claude_directory_endpoint_removes(self):
+        """The plugins connect to /mcp/claude: no skill, reference, prompt, README or eval names a Travel Rule write."""
+        for base in self.t.plugin_dirs():
+            files = [p for p in sorted(base.rglob("*.md")) if not p.relative_to(base).as_posix().startswith("evals/results")]
+            for path in files:
+                text = path.read_text(encoding="utf-8")
+                where = path.relative_to(self.t.plugins).as_posix()
+                with self.subTest(file=where):
+                    self.assertEqual(sorted(set(TOOL_TOKEN.findall(text)) & CLAUDE_REMOVED_TOOLS), [])
+                    self.assertEqual(claude_profile_problems(text), [])
+            mocks = base / "evals" / "mocks" / "didit"
+            for mock in sorted(mocks.glob("*.md")) if mocks.is_dir() else []:
+                with self.subTest(mock=mock.name):
+                    self.assertNotIn(mock.stem, CLAUDE_REMOVED_TOOLS)
 
     def test_prompts_cover_every_skill_twice(self):
         for base in self.t.plugin_dirs():
@@ -1249,7 +1332,7 @@ class SkillTests(TreeCase):
                         self.assertNotIn(name, prompt.group(1))
                     counts[expected.group(1)] += 1
                 self.assertEqual(set(counts.values()), {2}, counts)
-        self.assertEqual(len([s for s in sections(self.t.prompts.read_text(encoding="utf-8")) if s.startswith("## ")]), 16)
+        self.assertEqual(len([s for s in sections(self.t.prompts.read_text(encoding="utf-8")) if s.startswith("## ")]), 18)
 
 
 class BundleTests(TreeCase):
@@ -1300,12 +1383,12 @@ class BundleTests(TreeCase):
         self.assertIn("is one of the four MCP plugins", install)
 
     def test_only_one_binary(self):
-        reference = (self.t.plugin / "assets" / "didit-icon.png").read_bytes()
+        reference = (self.t.plugin / ".claude-plugin" / "icon.png").read_bytes()
         for base in self.t.plugin_dirs():
             with self.subTest(plugin=base.name):
                 binaries = sorted(p.relative_to(base).as_posix() for p in base.rglob("*.png"))
-                self.assertEqual(binaries, ["assets/didit-icon.png"])
-                data = (base / "assets" / "didit-icon.png").read_bytes()
+                self.assertEqual(binaries, [".claude-plugin/icon.png"])
+                data = (base / ".claude-plugin" / "icon.png").read_bytes()
                 width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
                 self.assertEqual((width, height), (400, 400))
                 self.assertEqual(data, reference)
@@ -1525,6 +1608,12 @@ class LintSelfTests(unittest.TestCase):
             with self.subTest(text=bad):
                 self.assertNotEqual(full_url_problems(bad), [])
         self.assertEqual(full_url_problems("Show each URL masked: the host, then `...`."), [])
+
+    def test_travel_rule_creation_is_rejected(self):
+        self.assertTrue(claude_profile_problems("- `transaction_category` (`finance`, `travel_rule`, `kyc`)"))
+        self.assertTrue(claude_profile_problems("Optional: `travel_rule_details`."))
+        self.assertEqual(claude_profile_problems("there is no `travel_rule` category here."), [])
+        self.assertEqual(claude_profile_problems("`field` examples: `travel_rule_status`"), [])
 
     def test_readme_section_drift_is_detected(self):
         one = "# A\n\n## Shorter tool list (optional)\n\nSame.\n\n## Next\n"

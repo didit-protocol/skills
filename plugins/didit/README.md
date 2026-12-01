@@ -2,7 +2,7 @@
 
 Use your Didit account from Claude, Codex or Cursor. After you sign in with your Didit account, you can ask in plain words to create verification links, read decisions and the reasons behind them, work the review queue and cases, screen names against sanctions and PEP lists, verify businesses, monitor transactions, and read analytics, balance and exports.
 
-The plugin connects your client to Didit's hosted MCP server (`https://mcp.didit.me/mcp`) and adds eight skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
+The plugin connects your client to Didit's hosted MCP server (`https://mcp.didit.me/mcp/claude`, the Didit connector of the Claude directory) and adds nine skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
 
 ## Install
 
@@ -52,13 +52,14 @@ You can install `didit` on its own or a focused plugin alongside it; they share 
 | didit-connect | Sign in, pick the organization and application, learn the rules every other skill follows |
 | didit-verify-people | Create KYC workflows and verification links, read decisions and why, test in sandbox |
 | didit-review-queue | Work sessions in review, approve or decline, add notes, manage cases |
-| didit-run-checks | Run a single check (AML, ID document, proof of address, database, face, liveness, phone code); email verification requires a session |
+| didit-run-checks | Run a single check (AML, ID document, proof of address, database, face, liveness, age, phone code); email verification requires a session |
 | didit-verify-businesses | Look companies up in official registries and run full KYB |
 | didit-monitor-transactions | Read flagged transactions, back-test and create rules, screen wallets |
-| didit-reports | Analytics, credit balance, plan, and exports |
-| didit-workspace-admin | Members and roles, webhooks, lists, branding, questionnaires |
+| didit-build-workflows | Edit workflows (branches, document rules), build them from the organization's regulations, publish, and industry starting points |
+| didit-reports | Analytics, credit balance, plan, billing details and receipts, and exports |
+| didit-workspace-admin | Members and roles, webhooks and resending missed deliveries, lists, branding, questionnaires |
 
-Checked against the live server on 2026-11-18 with a customer account: 206 tools for a signed-in person on the hosted server as of 2026-11-18 (97 read, 75 write, 34 destructive); 178 on an API key connection; the open-source build lists 167. `?toolsets=core` lists 29 and `read_only=true` lists 97. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.
+Checked on 2026-12-01 against the server release v5.1.91, as a customer account (organization owner): `https://mcp.didit.me/mcp/claude`, the endpoint this plugin connects to, lists 262 tools to a signed-in person (139 read, 86 write, 37 destructive). That is the full catalog of 280 without the 18 Travel Rule tools that change data, so Travel Rule work is read-only here. `?toolsets=core` lists 29 and `read_only=true` lists 139. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.
 
 ## Tested
 
@@ -73,7 +74,7 @@ Run end to end on the live server on 2026-11-18 with this plugin in Claude Code,
 ## What this plugin does on your machine and where data goes
 
 - The plugin runs no code on your machine. It has no hooks, no scripts and no executable binaries (the only binary file is the icon image), and it sends nothing by itself.
-- It contains text instructions (the skills) and one entry that points your client at `https://mcp.didit.me/mcp`.
+- It contains text instructions (the skills) and one entry that points your client at `https://mcp.didit.me/mcp/claude`.
 - When you ask for something, the assistant calls the Didit MCP server over HTTPS as you, after you sign in with OAuth ("Log in with Didit"). It acts with the permissions of your role. The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error. You sign in with OAuth, so the plugin never asks for your Didit password or an API key.
 - It reads data from your Didit account and writes back only the changes you approve.
 - Verification sessions, standalone checks, transactions and wallet screening: in a live application this can use your Didit credits. Sandbox applications are free to test in. The skills tell the assistant to say so and wait for your agreement before running anything billable in a live application. See https://didit.me/pricing.
@@ -85,14 +86,14 @@ Run end to end on the live server on 2026-11-18 with this plugin in Claude Code,
 
 ## Shorter tool list (optional)
 
-The plugins connect to the full server so they share one connection with any other Didit plugin or connector. For a shorter tool list, connect the `didit` server yourself to the URL for your plugin:
+The plugins connect to the Claude directory endpoint (the full catalog without the Travel Rule write tools) so they share one connection with any other Didit plugin or connector. For a shorter tool list, connect the `didit` server yourself to the URL for your plugin:
 
 | Plugin | Shorter connection |
 |---|---|
-| `didit` | `https://mcp.didit.me/mcp?toolsets=core` |
-| `didit-transaction-monitoring` | `https://mcp.didit.me/mcp?toolsets=core,transactions,cases,investigator,webhooks` |
-| `didit-user-management` | `https://mcp.didit.me/mcp?toolsets=core,vendors,lists,account` |
-| `didit-authentication` | `https://mcp.didit.me/mcp?toolsets=core,docs` |
+| `didit` | `https://mcp.didit.me/mcp/claude?toolsets=core` |
+| `didit-transaction-monitoring` | `https://mcp.didit.me/mcp/claude?toolsets=core,transactions,cases,investigator,webhooks` |
+| `didit-user-management` | `https://mcp.didit.me/mcp/claude?toolsets=core,vendors,lists,account` |
+| `didit-authentication` | `https://mcp.didit.me/mcp/claude?toolsets=core,docs` |
 
 `core` includes `didit_context_get` and `didit_docs_search`. When a shorter list leaves tools out, the discovery tools can still reach them. Add `read_only=true` to restrict the connection to read-only tools. The skills tell the assistant what changes on such a connection.
 
