@@ -2,7 +2,7 @@
 
 Use your Didit account from Claude, Codex or Cursor. After you sign in with your Didit account, you can ask in plain words to create verification links, read decisions and the reasons behind them, work the review queue and cases, screen names against sanctions and PEP lists, verify businesses, monitor transactions, and read analytics, balance and exports.
 
-The plugin connects your client to Didit's hosted MCP server (`https://mcp.didit.me/mcp/claude`, the Didit connector of the Claude directory) and adds eight skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
+The plugin connects your client to Didit's hosted MCP server (`https://mcp.didit.me/mcp/claude`, the Didit connector of the Claude directory) and adds nine skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
 
 ## Install
 
@@ -55,7 +55,8 @@ You can install `didit` on its own or a focused plugin alongside it; they share 
 | didit-run-checks | Run a single check (AML, ID document, proof of address, database, face, liveness, phone code); email verification requires a session |
 | didit-verify-businesses | Look companies up in official registries and run full KYB |
 | didit-monitor-transactions | Read flagged transactions, back-test and create rules, screen wallets |
-| didit-reports | Analytics, credit balance, plan, and exports |
+| didit-build-workflows | Edit workflows (branches, document rules), build them from the organization's regulations, publish, and industry starting points |
+| didit-reports | Analytics, credit balance, plan, billing details and receipts, and exports |
 | didit-workspace-admin | Members and roles, webhooks, lists, branding, questionnaires |
 
 Checked on 2026-12-01 against the server release v5.1.91, as a customer account (organization owner): `https://mcp.didit.me/mcp/claude`, the endpoint this plugin connects to, lists 262 tools to a signed-in person (139 read, 86 write, 37 destructive). That is the full catalog of 280 without the 18 Travel Rule tools that change data, so Travel Rule work is read-only here. `?toolsets=core` lists 29 and `read_only=true` lists 139. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.

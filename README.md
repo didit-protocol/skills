@@ -11,7 +11,7 @@
 
 20 skills that teach AI agents how to call the Didit REST API: account registration, identity verification, KYC workflows, AML screening, biometric checks, fraud checks, transaction and event monitoring, cases, fraud networks, SDK integration, billing and user management. Works with **Cursor**, **Claude Code**, **Codex**, **OpenCode**, and any agent that supports the [Agent Skills](https://agentskills.io/) standard.
 
-To work in your Didit account from chat instead (no API key needed; you sign in with OAuth), install the [`didit` plugin](#use-didit-from-claude-codex-or-cursor-plugin): the hosted MCP server plus 8 skills.
+To work in your Didit account from chat instead (no API key needed; you sign in with OAuth), install the [`didit` plugin](#use-didit-from-claude-codex-or-cursor-plugin): the hosted MCP server plus 9 skills.
 
 ## What's Inside
 
@@ -62,7 +62,7 @@ Agents can go from nothing to a live verification link in **5 API calls**:
 
 ### Use Didit from Claude, Codex or Cursor (plugin)
 
-The `didit` plugin connects your assistant to Didit's hosted MCP server and adds eight skills for working in your Didit account from chat: verification links and decisions, the review queue and cases, one-off checks, KYB, transaction monitoring, reports and workspace admin. You sign in with your Didit account (OAuth); no API key is needed. See [plugins/didit](plugins/didit/).
+The `didit` plugin connects your assistant to Didit's hosted MCP server and adds nine skills for working in your Didit account from chat: verification links and decisions, workflow building, the review queue and cases, one-off checks, KYB, transaction monitoring, reports and workspace admin. You sign in with your Didit account (OAuth); no API key is needed. See [plugins/didit](plugins/didit/).
 
 Tool count: 206 tools for a signed-in person on the hosted server as of 2026-11-18 (97 read, 75 write, 34 destructive); 178 on an API key connection; the open-source build lists 167. `?toolsets=core` lists 29 and `read_only=true` lists 97.
 
@@ -235,7 +235,7 @@ Each live check passes only when the endpoint answers with the documented status
 plugins/didit-transaction-monitoring/ ← focused plugin: 7 skills (didit-tm-*), same MCP server
 plugins/didit-user-management/       ← focused plugin: 5 skills (didit-users-*), same MCP server
 plugins/didit-authentication/        ← focused plugin: 4 guidance skills (didit-auth-*), same MCP server
-plugins/didit/                       ← the didit plugin: hosted MCP server + 8 skills
+plugins/didit/                       ← the didit plugin: hosted MCP server + 9 skills
 ├── .claude-plugin/plugin.json        (also .codex-plugin/ and .cursor-plugin/)
 ├── .mcp.json                         https://mcp.didit.me/mcp
 ├── skills/                           didit-connect, didit-verify-people, didit-review-queue, didit-run-checks,

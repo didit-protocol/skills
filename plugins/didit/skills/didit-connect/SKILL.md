@@ -32,7 +32,7 @@ The Didit MCP server acts as the signed-in person, with the permissions of their
 - A tool can also be missing because the connection is read-only. On a read-only connection that loads every toolset, no write tool and no discovery tool is listed. Tell the person to reconnect without `read_only` to make changes.
 - The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error. Name that permission and tell the person to ask an organization admin for a role that allows it.
 - In both cases never attempt a proxy call through another tool to get around it.
-- The hosted server also lists tool groups no skill here covers in depth: Travel Rule (11 read-only tools on this connector, for example `didit_travel_rule_get_settings`; changes to transfers are made in the Didit console), Compliance (9, for example `didit_compliance_requirements`), Marketplace (3, for example `didit_marketplace_list_catalog`), Networks (5, for example `didit_network_list`) and Messages (3, for example `didit_message_conversation_list`). Call them by name when they are listed, or find them with `didit_tool_search`, and read each schema before the first call. The same rules apply: context first, agreement before any change.
+- The hosted server also lists tool groups no skill here covers in depth: Travel Rule (11 read-only tools on this connector, for example `didit_travel_rule_get_settings`; changes to transfers are made in the Didit console), Marketplace (3, for example `didit_marketplace_list_catalog`), Networks (5, for example `didit_network_list`) and Messages (3, for example `didit_message_conversation_list`). Call them by name when they are listed, or find them with `didit_tool_search`, and read each schema before the first call. The same rules apply: context first, agreement before any change.
 
 ## Confirmations
 
@@ -65,13 +65,14 @@ If the person wants backend code that calls the Didit REST API with an API key, 
 
 | Request | Skill |
 |---|---|
-| Create a verification workflow or link, read a decision, test in sandbox | didit-verify-people |
+| Create a simple workflow or a verification link, read a decision, test in sandbox | didit-verify-people |
+| Edit a workflow, branches and document rules, workflows from regulations, publish, which checks fit an industry | didit-build-workflows |
 | Sessions in review, approve or decline, add notes, work cases | didit-review-queue |
-| One-off checks: AML, document, address, database, face, phone code (email through a session) | didit-run-checks |
+| One-off checks: AML, document, address, database, face, age, phone code (email through a session) | didit-run-checks |
 | Verify a company (KYB), look up existing business records | didit-verify-businesses |
 | Transactions, monitoring rules, back-tests, wallet screening, Travel Rule | didit-monitor-transactions |
-| Analytics, balance, plan, exports | didit-reports |
-| Members, roles, webhooks, lists, branding, questionnaires | didit-workspace-admin |
+| Analytics, balance, plan, billing details and receipts, exports | didit-reports |
+| Members, roles, webhooks and failed deliveries, lists, branding, questionnaires | didit-workspace-admin |
 
 ## What good output looks like
 
