@@ -36,7 +36,7 @@ To work in your Didit account from chat instead (no API key needed; you sign in 
 | [**didit-case-management**](skills/didit-case-management/) | 1.1.0 | Review cases: create, assign, resolve, 4-eyes approval, notes, blueprints, and regulatory reports (SAR, STR and others). |
 | [**didit-fraud-networks**](skills/didit-fraud-networks/) | 1.1.0 | Fraud networks: clusters of users and businesses that share devices, IPs, faces, documents, phones, emails or addresses. |
 | [**didit-sdk-integration**](skills/didit-sdk-integration/) | 1.2.0 | Three-product integration prompt covering Identity verification, Transaction monitoring and end-user Authentication, plus web and native verification, transactions and device events. |
-| [**didit-mcp-server**](skills/didit-mcp-server/) | 1.2.0 | Connects AI assistants to Didit through the hosted MCP server (Claude, ChatGPT, Codex, Cursor, VS Code, Windsurf, Zed), with OAuth or an application API key. |
+| [**didit-mcp-server**](skills/didit-mcp-server/) | 1.2.1 | Connects AI assistants to Didit through the hosted MCP server (Claude, ChatGPT, Codex, Cursor, VS Code, Windsurf, Zed), with OAuth or an application API key. |
 
 > **Naming convention:** skill names use the domain terms people actually search for (`face-match`, `proof-of-address`, `aml-screening`, `kyc-onboarding`), in lowercase kebab-case with a `didit-` prefix. Every skill that uses an API key includes a **Getting Started** section for account creation and credits.
 

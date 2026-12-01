@@ -6,6 +6,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), adhere
 
 ## [Unreleased]
 
+### Plugins 1.2.0: the Claude directory endpoint (2026-12-01)
+
+Checked against the server release v5.1.91 with a customer account (organization owner): 280 tools for a signed-in person on `/mcp` (139 read, 95 write, 46 destructive), 251 on an API key connection, and 262 on `/mcp/claude`, the endpoint the plugins connect to (the full catalog without the 18 Travel Rule tools that change data).
+
+#### Added
+- **didit plugin:** new skill `didit-build-workflows`: read a workflow's graph, build one from plain steps (`didit_workflow_build_graph`), edit one with small operations (`didit_workflow_edit_graph`), publish a draft, workflows from the organization's regulatory profile (compliance tools), questionnaire steps, and `references/industries.md` with starting points for fintech, crypto, iGaming, marketplaces, hiring, healthcare, telcos and age-restricted products.
+- **didit plugin:** didit-reports reads receipts, payment methods and billing details, changes billing details after a yes, and quotes a plan change; didit-run-checks runs a one-off age estimate (`didit_verify_age`); didit-workspace-admin finds missed webhook deliveries and resends one after a yes.
+- **didit-authentication plugin:** the four new setup tools: redirect URLs, origins, sessions and sign-up rules (`didit_authentication_configuration_update`), sign-in texts, protection and identity checks at sign-up and step-up, including a selfie (`didit_authentication_section_get` / `_update`), and the custom sign-in domain (`didit_authentication_domain_update`, with `confirm`).
+- **Evals:** eight new cases (workflow edit kept as a draft, an iGaming starting point, receipts, a webhook resend, a selfie step-up, a Travel Rule ownership request, a Travel Rule transfer request, a user record with a verification email).
+- **Tests:** the catalog's `claude` profile, and a check that no plugin skill, prompt, README or eval names a tool `/mcp/claude` removes or offers the `travel_rule` transaction category.
+
+#### Changed
+- **didit-tm-travel-rule** is read-only: it reads settings, VASPs, contacts, wallets, ownership proofs, transfers, messages, networks, the questionnaire and sandbox scenarios, and sends every change to the Didit console. didit-tm-transactions, didit-monitor-transactions and didit-connect no longer offer Travel Rule transfers or writes.
+- **didit-users-records:** a new user record can email a verification link; `didit_vendor_user_create` then needs `confirm`.
+- **Plugin READMEs and didit-connect:** the endpoint is `/mcp/claude`, with its counts; the shorter connections use `/mcp/claude?toolsets=`.
+- **didit-mcp-server (1.2.0 to 1.2.1):** v5.1.91 counts and the Claude directory connector.
+- `plugins/didit/tests/tool-catalog.json` is the v5.1.91 catalog.
+
 Checked against the live hosted server (`https://mcp.didit.me/mcp`, v5.1.67) on 2026-11-18 with a new customer account (organization owner, not Didit staff): 206 tools for a signed-in person on the hosted server as of 2026-11-18 (97 read, 75 write, 34 destructive); 178 on an API key connection; the open-source build lists 167. `?toolsets=core` lists 29 (27 on an API key connection) and `read_only=true` lists 97 (81). The list is the same for every role; a call your role does not allow is refused, with the missing permission in the error.
 
 ### Added
