@@ -37,8 +37,8 @@
       "How should my backend verify a Didit access token?",
       "Which webhooks tell me about a sign-in from a new device?"
     ],
-    "composerIcon": "./assets/didit-icon.png",
-    "logo": "./assets/didit-icon.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
     "screenshots": []
   }
 }

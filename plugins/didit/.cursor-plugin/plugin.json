@@ -10,7 +10,7 @@
   "homepage": "https://docs.didit.me/integration/mcp/overview",
   "repository": "https://github.com/didit-protocol/skills",
   "license": "MIT",
-  "logo": "assets/didit-icon.png",
+  "logo": ".claude-plugin/icon.png",
   "keywords": ["identity-verification", "kyc", "kyb", "aml", "transaction-monitoring", "fraud", "compliance", "mcp"],
   "skills": "skills/",
   "mcpServers": ".mcp.json"

@@ -29,8 +29,8 @@
       "Create a verification link for a new customer",
       "Show me the sessions waiting for review"
     ],
-    "composerIcon": "./assets/didit-icon.png",
-    "logo": "./assets/didit-icon.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
     "screenshots": []
   }
 }

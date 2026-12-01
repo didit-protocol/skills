@@ -225,8 +225,8 @@ def mcp_problems(base: Path) -> list[str]:
             problems.append(f"{name}: variable substitution is not allowed")
         if any(key in server for key in ("command", "args")):
             problems.append(f"{name}: a remote server entry must not launch a command")
-    if servers.get("didit", {}).get("url") != "https://mcp.didit.me/mcp":
-        problems.append("didit url must be https://mcp.didit.me/mcp")
+    if servers.get("didit", {}).get("url") != "https://mcp.didit.me/mcp/claude":
+        problems.append("didit url must be https://mcp.didit.me/mcp/claude (the Claude directory listing)")
     return problems
 
 
@@ -1300,12 +1300,12 @@ class BundleTests(TreeCase):
         self.assertIn("is one of the four MCP plugins", install)
 
     def test_only_one_binary(self):
-        reference = (self.t.plugin / "assets" / "didit-icon.png").read_bytes()
+        reference = (self.t.plugin / ".claude-plugin" / "icon.png").read_bytes()
         for base in self.t.plugin_dirs():
             with self.subTest(plugin=base.name):
                 binaries = sorted(p.relative_to(base).as_posix() for p in base.rglob("*.png"))
-                self.assertEqual(binaries, ["assets/didit-icon.png"])
-                data = (base / "assets" / "didit-icon.png").read_bytes()
+                self.assertEqual(binaries, [".claude-plugin/icon.png"])
+                data = (base / ".claude-plugin" / "icon.png").read_bytes()
                 width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
                 self.assertEqual((width, height), (400, 400))
                 self.assertEqual(data, reference)

@@ -37,8 +37,8 @@
       "Which faces and emails are on our blocklist?",
       "Who are the members of our Didit organization and what roles do they have?"
     ],
-    "composerIcon": "./assets/didit-icon.png",
-    "logo": "./assets/didit-icon.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
     "screenshots": []
   }
 }
