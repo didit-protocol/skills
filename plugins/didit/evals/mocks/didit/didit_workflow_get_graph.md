@@ -8,19 +8,22 @@
   "nodes": {
     "ocr_1": {
       "feature": "OCR",
-      "next": "liveness_1"
+      "next": "liveness_1",
+      "node_type": "feature"
     },
     "liveness_1": {
       "feature": "LIVENESS",
-      "next": "face_match_1"
+      "next": "face_match_1",
+      "node_type": "feature"
     },
     "face_match_1": {
       "feature": "FACE_MATCH",
-      "next": "status_1"
+      "next": "status_1",
+      "node_type": "feature"
     },
     "status_1": {
-      "type": "status",
-      "status": "Determine"
+      "status": "Determine",
+      "node_type": "status"
     }
   },
   "returned_data": [

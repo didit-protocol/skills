@@ -42,7 +42,7 @@ If it answers `unsupported` or `questions`, build nothing and ask the person exa
 To add a step after OCR, first read the node ids from `didit_workflow_get_graph`, then send the edit:
 
 ```json didit_workflow_edit_graph
-{"workflow_id": "<workflow_id>", "operations": [{"op": "set_node", "node_id": "aml_1", "node": {"feature": "AML"}}, {"op": "set_next", "node_id": "<ocr node_id>", "next": "aml_1"}, {"op": "set_next", "node_id": "aml_1", "next": "<the node OCR pointed to>"}]}
+{"workflow_id": "<workflow_id>", "operations": [{"op": "set_node", "node_id": "aml_1", "node": {"node_type": "feature", "feature": "AML"}}, {"op": "set_next", "node_id": "<ocr node_id>", "next": "aml_1"}, {"op": "set_next", "node_id": "aml_1", "next": "<the node OCR pointed to>"}]}
 ```
 
 ## 4. Publish
@@ -62,7 +62,7 @@ Present this as help to set up checks, not legal advice: the customer's complian
 
 ## 6. Questionnaires in a workflow
 
-Create or edit the questionnaire itself in didit-workspace-admin, then add a `QUESTIONNAIRE` step that points to it with `didit_workflow_edit_graph`. To add choices to a question without resending the whole list, use `didit_questionnaire_append_choices` with `questionnaire_id` and `choices`.
+Create or edit the questionnaire itself in didit-workspace-admin, then add a `QUESTIONNAIRE` feature node whose `config` holds its `questionnaire_uuid` with `didit_workflow_edit_graph`. To add choices to a question without resending the whole list, use `didit_questionnaire_append_choices` with `questionnaire_id` and `choices`.
 
 ## Industry starting points
 
