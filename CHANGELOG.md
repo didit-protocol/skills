@@ -6,6 +6,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), adhere
 
 ## [Unreleased]
 
+### Plugins 1.2.1: Codex and Cursor back on the full server (2026-12-02)
+
+#### Changed
+- **All four plugins:** in Claude they keep `https://mcp.didit.me/mcp/claude` (`.mcp.json`); in Codex and Cursor they connect to `https://mcp.didit.me/mcp` again (`.mcp.full.json`), so the Travel Rule tools that change data are there. A test checks each host's server.
+- **didit-tm-travel-rule, didit-monitor-transactions:** read-only on the Claude directory connector; on the full server a Travel Rule change needs a clear yes after reading the tool's schema.
+- **READMEs:** the endpoint per host, the shorter-list URLs on the Claude directory endpoint, and which hand-added entries to keep in Claude (only a `read_only=true` one on the plain URL).
+- **Icon:** one file at `.claude-plugin/icon.png` for every manifest.
+
 ### Plugins 1.2.0: the Claude directory endpoint (2026-12-01)
 
 Checked against the server release v5.1.91 with a customer account (organization owner): 280 tools for a signed-in person on `/mcp` (139 read, 95 write, 46 destructive), 251 on an API key connection, and 262 on `/mcp/claude`, the endpoint the plugins connect to (the full catalog without the 18 Travel Rule tools that change data).

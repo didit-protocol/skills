@@ -1,6 +1,6 @@
 {
   "name": "didit-user-management",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Manage the people and companies you verify, your blocklist and custom lists, and your Didit workspace members, roles and API keys from chat.",
   "author": {
     "name": "Didit",
@@ -20,7 +20,7 @@
     "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.mcp.full.json",
   "interface": {
     "displayName": "Didit User Management",
     "shortDescription": "Verified users, lists and your team",
