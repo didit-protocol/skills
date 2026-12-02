@@ -1,6 +1,6 @@
 ---
 name: didit-monitor-transactions
-description: Monitors transactions in their Didit account, from flagged transactions to rules, wallet screening and the Travel Rule. Use when the user asks "why was this transaction flagged", says "submit a transaction", "monitoring rule", "back-test this rule", "how often would it fire", "screen a wallet", "where do alerts go", or asks about Travel Rule transfers and VASPs with Didit.
+description: Monitors transactions in their Didit account, from flagged transactions to rules, wallet screening and a read-only view of the Travel Rule. Use when the user asks "why was this transaction flagged", says "submit a transaction", "monitoring rule", "back-test this rule", "how often would it fire", "screen a wallet", "where do alerts go", or asks about Travel Rule transfers and VASPs with Didit.
 ---
 
 # Monitor transactions
@@ -18,11 +18,12 @@ Explain which rules fired, what each one checks, and the resulting status.
 
 `didit_transaction_create` sends a transaction for monitoring and runs the rules on it.
 
-- Required: `transaction_id` (the customer's own id), `transaction_category` (`finance`, `kyc`, `travel_rule`, `user_event`, `audit_trail_event`, `gambling_bet`, `gambling_limit_change`, `gambling_bonus_change`), `transaction_details` and `subject`.
+- Required: `transaction_id` (the customer's own id), `transaction_category` (`finance`, `kyc`, `user_event`, `audit_trail_event`, `gambling_bet`, `gambling_limit_change`, `gambling_bonus_change`), `transaction_details` and `subject`.
 - The shapes of `transaction_details` and `subject` depend on the category. Look them up with `didit_docs_search` before building one; do not guess field names.
 - Optional: `counterparty`, `transaction_at`, `custom_properties`, `include_crypto_screening`.
+- This connector creates no Travel Rule transfer: there is no `travel_rule` category here. A crypto transfer that needs the Travel Rule is submitted from the customer's own backend or the Didit console.
 
-This records a real transaction in the application. In a live application this can use your Didit credits: past the plan's monthly allowance a transaction is charged, an outbound Travel Rule transfer can be charged in its place, and `include_crypto_screening` adds a wallet screening billed on its own. Treat a mode that is unknown as live. Show the payload with that notice and wait for the person to agree before calling it. Never state a price: link https://didit.me/pricing.
+This records a real transaction in the application. In a live application this can use your Didit credits: past the plan's monthly allowance a transaction is charged, and `include_crypto_screening` adds a wallet screening billed on its own. Treat a mode that is unknown as live. Show the payload with that notice and wait for the person to agree before calling it. Never state a price: link https://didit.me/pricing.
 
 ## 3. Rules
 
@@ -84,14 +85,14 @@ Confirm the title, conditions, actions and mode with the person before creating 
 
 `didit_alert_list` lists where the application sends alerts (email or Slack), with the destination and whether each channel is on. A Slack webhook URL is a posting credential: show only `hooks.slack.com/...` and the last 4 characters, and mask email addresses to the first letter and the domain.
 
-## 6. Travel Rule
+## 6. Travel Rule (read-only)
 
-The hosted server lists 23 Travel Rule tools (for example `didit_travel_rule_get_settings`) for crypto transfers between VASPs: settings, the VASP directory, counterparty contacts, the wallet address book and ownership confirmation, messages with the counterparty, transfer actions, networks and the due-diligence questionnaire, and sandbox tests.
+The Didit connector in the Claude directory offers the Travel Rule read-only: 11 read tools (for example `didit_travel_rule_get_settings`) for crypto transfers between VASPs: settings, the VASP directory, counterparty contacts, the wallet address book and ownership proofs, transfers and their messages, networks and the due-diligence questionnaire, and the sandbox scenarios.
 
-- Read before acting: `didit_travel_rule_get_settings`, `didit_travel_rule_search_vasps`, `didit_travel_rule_list_networks` (only the states `own_membership` and `live_through_didit` route transfers; report each state as returned).
-- On the Claude directory connector (`https://mcp.didit.me/mcp/claude`) Travel Rule is read-only: only the tools that read (get, list, search) are available, and every Travel Rule change is refused, also through the discovery tools. There, do not prepare or offer a change as if you could make it (a message, a counterparty VASP, an ownership confirmation, a transfer action, a settings, address book or questionnaire change): say it is done in the Didit console, and help with what can be read. There, `didit_transaction_create` also refuses the `travel_rule` category and `travel_rule_details`.
-- Every Travel Rule change needs the person's agreement first. Sending a message, setting a counterparty VASP, confirming wallet ownership and finishing or cancelling a transfer reach the counterparty or cannot be undone: show the exact action and wait for a clear yes. None of these tools declares `confirm`.
-- For the full recipes, install the `didit-transaction-monitoring` plugin and use its didit-tm-travel-rule skill, or read each tool's schema with `didit_tool_describe`.
+- Read: `didit_travel_rule_get_settings`, `didit_travel_rule_search_vasps`, `didit_travel_rule_transfer_list`, `didit_travel_rule_list_networks` (only the states `own_membership` and `live_through_didit` route transfers; report each state as returned).
+- In Claude the plugin uses the Claude directory connector (`https://mcp.didit.me/mcp/claude`), where the Travel Rule is read-only: it has no tool that changes Travel Rule data, and every such change is refused, also through the discovery tools. To message a counterparty, set a counterparty VASP, confirm wallet ownership, finish, cancel or resend a transfer, request a network or change the settings, tell the person to do it in the Didit console. Never try it through another tool or raw HTTP calls.
+- In Codex and Cursor the plugin uses the full server (`https://mcp.didit.me/mcp`), where those changes exist as tools. Each one reaches the counterparty or cannot be undone: read its schema with `didit_tool_describe`, show the exact action and wait for a clear yes.
+- For the full read recipes, install the `didit-transaction-monitoring` plugin and use its didit-tm-travel-rule skill.
 
 ## What good output looks like
 

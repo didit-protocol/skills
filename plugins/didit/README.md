@@ -2,7 +2,7 @@
 
 Use your Didit account from Claude, Codex or Cursor. After you sign in with your Didit account, you can ask in plain words to create verification links, read decisions and the reasons behind them, work the review queue and cases, screen names against sanctions and PEP lists, verify businesses, monitor transactions, and read analytics, balance and exports.
 
-The plugin connects your client to Didit's hosted MCP server: in Claude it uses `https://mcp.didit.me/mcp/claude`, the same server as Didit's listing in the Claude directory (crypto tools are read-only there); Codex and Cursor use `https://mcp.didit.me/mcp`. It adds eight skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
+The plugin connects your client to Didit's hosted MCP server: in Claude it uses `https://mcp.didit.me/mcp/claude`, the same server as Didit's listing in the Claude directory (crypto tools are read-only there); Codex and Cursor use `https://mcp.didit.me/mcp`. It adds nine skills that teach the assistant how to use the Didit tools safely: which application to act in, when to ask before a change, and when an action uses credits.
 
 ## Install
 
@@ -32,7 +32,7 @@ codex plugin add didit@didit
 
 **Cursor:** install the Didit plugin from [github.com/didit-protocol/mcp](https://github.com/didit-protocol/mcp), or use this folder's `.cursor-plugin/plugin.json`.
 
-Already connected Didit from the Claude directory? The plugin uses the same server, `https://mcp.didit.me/mcp/claude`. Added the Didit server by hand? In Claude the plugins use `https://mcp.didit.me/mcp/claude`, the server of Didit's Claude directory listing. If you added Didit by hand with the plain `https://mcp.didit.me/mcp` URL, remove that entry so Claude keeps one Didit server whose tools match the skills. If you added it on purpose with `read_only=true`, keep your entry and turn off the plugin's `didit` server in `/mcp` instead, so you keep read-only access. A toolset entry (`?toolsets=...`) only shortens the visible list on the full server, where every other tool stays reachable through discovery: remove it in Claude like the plain one. In Codex and Cursor the plugins use `https://mcp.didit.me/mcp`: a hand-added entry with that URL can stay.
+Already connected Didit from the Claude directory? The plugin uses the same server, `https://mcp.didit.me/mcp/claude`. Added the Didit server by hand? In Claude the plugins use `https://mcp.didit.me/mcp/claude`, the server of Didit's Claude directory listing. If you added Didit by hand with the plain `https://mcp.didit.me/mcp` URL, remove that entry so Claude keeps one Didit server whose tools match the skills. If you added it on purpose with `read_only=true`, keep your entry and turn off the plugin's `didit` server in `/mcp` instead, so you keep read-only access. A toolset entry on the plain URL (`https://mcp.didit.me/mcp?toolsets=...`) only shortens the visible list on the full server, where every other tool stays reachable through discovery: remove it in Claude like the plain one. In Codex and Cursor the plugins use `https://mcp.didit.me/mcp`: a hand-added entry with that URL can stay.
 
 ## Which Didit plugin should I install?
 
@@ -52,13 +52,14 @@ You can install `didit` on its own or a focused plugin alongside it; they share 
 | didit-connect | Sign in, pick the organization and application, learn the rules every other skill follows |
 | didit-verify-people | Create KYC workflows and verification links, read decisions and why, test in sandbox |
 | didit-review-queue | Work sessions in review, approve or decline, add notes, manage cases |
-| didit-run-checks | Run a single check (AML, ID document, proof of address, database, face, liveness, phone code); email verification requires a session |
+| didit-run-checks | Run a single check (AML, ID document, proof of address, database, face, liveness, age, phone code); email verification requires a session |
 | didit-verify-businesses | Look companies up in official registries and run full KYB |
 | didit-monitor-transactions | Read flagged transactions, back-test and create rules, screen wallets |
-| didit-reports | Analytics, credit balance, plan, and exports |
-| didit-workspace-admin | Members and roles, webhooks, lists, branding, questionnaires |
+| didit-build-workflows | Edit workflows (branches, document rules), build them from the organization's regulations, publish, and industry starting points |
+| didit-reports | Analytics, credit balance, plan, billing details and receipts, and exports |
+| didit-workspace-admin | Members and roles, webhooks and resending missed deliveries, lists, branding, questionnaires |
 
-Checked against the live server on 2026-11-18 with a customer account: 206 tools for a signed-in person on the hosted server as of 2026-11-18 (97 read, 75 write, 34 destructive); 178 on an API key connection; the open-source build lists 167. `?toolsets=core` lists 29 and `read_only=true` lists 97. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.
+Checked on 2026-12-01 against the server release v5.1.91, as a customer account (organization owner): `https://mcp.didit.me/mcp/claude`, the endpoint this plugin connects to in Claude, lists 262 tools to a signed-in person (139 read, 86 write, 37 destructive). That is the full catalog of 280 without the 18 Travel Rule tools that change data, so Travel Rule work is read-only there. In Codex and Cursor the plugin connects to `https://mcp.didit.me/mcp`, the full catalog. `?toolsets=core` lists 29 and `read_only=true` lists 139. The `evals/` folder holds cases for `claude plugin eval`, with mocked tool results, so no real account is needed to run them.
 
 ## Tested
 
@@ -85,14 +86,14 @@ Run end to end on the live server on 2026-11-18 with this plugin in Claude Code,
 
 ## Shorter tool list (optional)
 
-The plugins connect to the full server so they share one connection with any other Didit plugin or connector. In Codex and Cursor, for a shorter tool list, connect the `didit` server yourself to the URL for your plugin. In Claude, keep the plugin's `https://mcp.didit.me/mcp/claude` connection: these shorter URLs are on the full server, outside the Claude directory listing.
+The plugins share one connection with any other Didit plugin or connector. For a shorter tool list, connect the `didit` server yourself to the URL for your plugin. These URLs are on the Claude directory endpoint, so they also leave out the Travel Rule tools that change data: in Codex and Cursor, add the same `?toolsets=` to `https://mcp.didit.me/mcp` instead when you need those.
 
 | Plugin | Shorter connection |
 |---|---|
-| `didit` | `https://mcp.didit.me/mcp?toolsets=core` |
-| `didit-transaction-monitoring` | `https://mcp.didit.me/mcp?toolsets=core,transactions,cases,investigator,webhooks` |
-| `didit-user-management` | `https://mcp.didit.me/mcp?toolsets=core,vendors,lists,account` |
-| `didit-authentication` | `https://mcp.didit.me/mcp?toolsets=core,docs` |
+| `didit` | `https://mcp.didit.me/mcp/claude?toolsets=core` |
+| `didit-transaction-monitoring` | `https://mcp.didit.me/mcp/claude?toolsets=core,transactions,cases,investigator,webhooks` |
+| `didit-user-management` | `https://mcp.didit.me/mcp/claude?toolsets=core,vendors,lists,account` |
+| `didit-authentication` | `https://mcp.didit.me/mcp/claude?toolsets=core,docs` |
 
 `core` includes `didit_context_get` and `didit_docs_search`. When a shorter list leaves tools out, the discovery tools can still reach them. Add `read_only=true` to restrict the connection to read-only tools. The skills tell the assistant what changes on such a connection.
 

@@ -1,6 +1,6 @@
 ---
 name: didit-workspace-admin
-description: Administers their Didit workspace (members, webhooks, lists, branding and questionnaires). Use when the user says "invite a teammate", "change someone's role", "remove a member", "set up a webhook", "change the webhook URL", "create a blocklist or allowlist", "custom list", "update the logo", "SMS sender name", or "edit the questionnaire" in their Didit account.
+description: Administers their Didit workspace (members, webhooks, lists, branding and questionnaires). Use when the user says "invite a teammate", "change someone's role", "remove a member", "set up a webhook", "change the webhook URL", "our webhook missed events", "resend a webhook", "create a blocklist or allowlist", "custom list", "update the logo", "SMS sender name", or "edit the questionnaire" in their Didit account.
 ---
 
 # Workspace admin
@@ -34,6 +34,12 @@ Confirm the emails, role and applications before inviting, and the member's name
 - `didit_webhook_delete`: `destination_uuid`, plus the optional `organization_id` and `application_id` as didit-connect says. Deliveries stop.
 
 Show each URL masked (the host, then `...` and the last 4 characters), never in full. Confirm the destination and each field change before updating or deleting.
+
+When the customer's endpoint missed events (for example it was down or its signature check failed):
+
+- `didit_webhook_delivery_list` with `destination_uuid` lists that destination's deliveries, newest first, with what the endpoint answered; filter by `outcome`, `date_from` and `date_to`, or pass `delivery_uuid` to read one.
+- `didit_session_webhooks` with `session_id` lists the deliveries for one session (last 30 days). A 2xx `response_status` means the endpoint received it; 401 or 403 usually means its signature check is wrong (it must sign the raw body).
+- `didit_webhook_delivery_resend` with `destination_uuid` and `delivery_uuid`, or `didit_session_webhook_resend` with `session_id` and `webhook_id`, sends one recorded delivery again to the destination's current URL. It reaches the customer's system: say which delivery and destination (masked) and wait for a yes, then report the new `response_status`. Do not paste the payload or the signing headers.
 
 ## 3. Lists
 

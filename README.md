@@ -11,7 +11,7 @@
 
 20 skills that teach AI agents how to call the Didit REST API: account registration, identity verification, KYC workflows, AML screening, biometric checks, fraud checks, transaction and event monitoring, cases, fraud networks, SDK integration, billing and user management. Works with **Cursor**, **Claude Code**, **Codex**, **OpenCode**, and any agent that supports the [Agent Skills](https://agentskills.io/) standard.
 
-To work in your Didit account from chat instead (no API key needed; you sign in with OAuth), install the [`didit` plugin](#use-didit-from-claude-codex-or-cursor-plugin): the hosted MCP server plus 8 skills.
+To work in your Didit account from chat instead (no API key needed; you sign in with OAuth), install the [`didit` plugin](#use-didit-from-claude-codex-or-cursor-plugin): the hosted MCP server plus 9 skills.
 
 ## What's Inside
 
@@ -36,7 +36,7 @@ To work in your Didit account from chat instead (no API key needed; you sign in 
 | [**didit-case-management**](skills/didit-case-management/) | 1.1.0 | Review cases: create, assign, resolve, 4-eyes approval, notes, blueprints, and regulatory reports (SAR, STR and others). |
 | [**didit-fraud-networks**](skills/didit-fraud-networks/) | 1.1.0 | Fraud networks: clusters of users and businesses that share devices, IPs, faces, documents, phones, emails or addresses. |
 | [**didit-sdk-integration**](skills/didit-sdk-integration/) | 1.2.0 | Three-product integration prompt covering Identity verification, Transaction monitoring and end-user Authentication, plus web and native verification, transactions and device events. |
-| [**didit-mcp-server**](skills/didit-mcp-server/) | 1.2.0 | Connects AI assistants to Didit through the hosted MCP server (Claude, ChatGPT, Codex, Cursor, VS Code, Windsurf, Zed), with OAuth or an application API key. |
+| [**didit-mcp-server**](skills/didit-mcp-server/) | 1.2.1 | Connects AI assistants to Didit through the hosted MCP server (Claude, ChatGPT, Codex, Cursor, VS Code, Windsurf, Zed), with OAuth or an application API key. |
 
 > **Naming convention:** skill names use the domain terms people actually search for (`face-match`, `proof-of-address`, `aml-screening`, `kyc-onboarding`), in lowercase kebab-case with a `didit-` prefix. Every skill that uses an API key includes a **Getting Started** section for account creation and credits.
 
@@ -62,7 +62,7 @@ Agents can go from nothing to a live verification link in **5 API calls**:
 
 ### Use Didit from Claude, Codex or Cursor (plugin)
 
-The `didit` plugin connects your assistant to Didit's hosted MCP server and adds eight skills for working in your Didit account from chat: verification links and decisions, the review queue and cases, one-off checks, KYB, transaction monitoring, reports and workspace admin. You sign in with your Didit account (OAuth); no API key is needed. See [plugins/didit](plugins/didit/).
+The `didit` plugin connects your assistant to Didit's hosted MCP server and adds nine skills for working in your Didit account from chat: verification links and decisions, workflow building, the review queue and cases, one-off checks, KYB, transaction monitoring, reports and workspace admin. You sign in with your Didit account (OAuth); no API key is needed. See [plugins/didit](plugins/didit/).
 
 Tool count: 206 tools for a signed-in person on the hosted server as of 2026-11-18 (97 read, 75 write, 34 destructive); 178 on an API key connection; the open-source build lists 167. `?toolsets=core` lists 29 and `read_only=true` lists 97.
 
@@ -82,7 +82,7 @@ After installing any of the four MCP plugins (`didit`, `didit-transaction-monito
 - **Codex:** `codex plugin marketplace add didit-protocol/skills` then `codex plugin add <name>@didit`, where `<name>` is one of the four MCP plugins. `didit-api` is listed for Claude only.
 - **Cursor:** install the Cursor plugin from [github.com/didit-protocol/mcp](https://github.com/didit-protocol/mcp), or point Cursor at the `.cursor-plugin/plugin.json` file inside the plugin folder.
 
-Already added the Didit server by hand (custom connector or `claude mcp add`)? In Claude the plugins use `https://mcp.didit.me/mcp/claude`, the server of Didit's Claude directory listing. If you added Didit by hand with the plain `https://mcp.didit.me/mcp` URL, remove that entry so Claude keeps one Didit server whose tools match the skills. If you added it on purpose with `read_only=true`, keep your entry and turn off the plugin's `didit` server in `/mcp` instead, so you keep read-only access. A toolset entry (`?toolsets=...`) only shortens the visible list on the full server, where every other tool stays reachable through discovery: remove it in Claude like the plain one. In Codex and Cursor the plugins use `https://mcp.didit.me/mcp`: a hand-added entry with that URL can stay.
+Already added the Didit server by hand (custom connector or `claude mcp add`)? In Claude the plugins use `https://mcp.didit.me/mcp/claude`, the server of Didit's Claude directory listing. If you added Didit by hand with the plain `https://mcp.didit.me/mcp` URL, remove that entry so Claude keeps one Didit server whose tools match the skills. If you added it on purpose with `read_only=true`, keep your entry and turn off the plugin's `didit` server in `/mcp` instead, so you keep read-only access. A toolset entry on the plain URL (`https://mcp.didit.me/mcp?toolsets=...`) only shortens the visible list on the full server, where every other tool stays reachable through discovery: remove it in Claude like the plain one. In Codex and Cursor the plugins use `https://mcp.didit.me/mcp`: a hand-added entry with that URL can stay.
 
 ### Developer skills for the REST API
 
@@ -235,7 +235,7 @@ Each live check passes only when the endpoint answers with the documented status
 plugins/didit-transaction-monitoring/ ← focused plugin: 7 skills (didit-tm-*), same MCP server
 plugins/didit-user-management/       ← focused plugin: 5 skills (didit-users-*), same MCP server
 plugins/didit-authentication/        ← focused plugin: 4 guidance skills (didit-auth-*), same MCP server
-plugins/didit/                       ← the didit plugin: hosted MCP server + 8 skills
+plugins/didit/                       ← the didit plugin: hosted MCP server + 9 skills
 ├── .claude-plugin/plugin.json        (also .codex-plugin/ and .cursor-plugin/)
 ├── .mcp.json                         https://mcp.didit.me/mcp/claude (Claude)
 ├── .mcp.full.json                    https://mcp.didit.me/mcp (Codex, Cursor)
