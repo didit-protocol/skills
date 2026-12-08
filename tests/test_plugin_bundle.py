@@ -238,12 +238,17 @@ def bundle_problems(base: Path) -> list[str]:
     return problems
 
 
-def mcp_problems(base: Path) -> list[str]:
+CLAUDE_MCP_URL = "https://mcp.didit.me/mcp/claude"
+FULL_MCP_URL = "https://mcp.didit.me/mcp"
+
+
+def mcp_problems(base: Path, filename: str = ".mcp.json", expected_url: str = CLAUDE_MCP_URL) -> list[str]:
+    """Safety checks of one MCP server file: exactly one `didit` remote server at `expected_url`."""
     problems: list[str] = []
-    data = load_json(base / ".mcp.json")
+    data = load_json(base / filename)
     servers = data.get("mcpServers", {})
     if list(servers) != ["didit"]:
-        problems.append(f".mcp.json servers must be exactly ['didit'], got {list(servers)}")
+        problems.append(f"{filename} servers must be exactly ['didit'], got {list(servers)}")
     for name, server in servers.items():
         if server.get("type") != "http":
             problems.append(f"{name}: type must be http")
@@ -254,8 +259,8 @@ def mcp_problems(base: Path) -> list[str]:
             problems.append(f"{name}: variable substitution is not allowed")
         if any(key in server for key in ("command", "args")):
             problems.append(f"{name}: a remote server entry must not launch a command")
-    if servers.get("didit", {}).get("url") != "https://mcp.didit.me/mcp/claude":
-        problems.append("didit url must be https://mcp.didit.me/mcp/claude (the Claude directory listing)")
+    if servers.get("didit", {}).get("url") != expected_url:
+        problems.append(f"didit url must be {expected_url}")
     return problems
 
 
@@ -792,7 +797,9 @@ class ManifestTests(TreeCase):
                     self.assertTrue((base / host["mcpServers"]).is_file())
                     # Codex and Cursor are outside the Claude directory: they keep the full server.
                     server = load_json(base / host["mcpServers"])["mcpServers"]["didit"]
-                    self.assertEqual((server["type"], server["url"]), ("http", "https://mcp.didit.me/mcp"))
+                    self.assertEqual((server["type"], server["url"]), ("http", FULL_MCP_URL))
+                    # The same safety checks as the Claude file: exactly one server, no command, no substitution.
+                    self.assertEqual(mcp_problems(base, Path(host["mcpServers"]).name, FULL_MCP_URL), [])
                 claude_server = load_json(base / claude["mcpServers"])["mcpServers"]["didit"]
                 self.assertEqual((claude_server["type"], claude_server["url"]), ("http", "https://mcp.didit.me/mcp/claude"))
                 for key in ("composerIcon", "logo"):
