@@ -9,7 +9,7 @@ tiers:
   auto:
     means: "Every other change merges on one approving review of its exact commit and green checks."
   deep:
-    means: "One review by the strongest model: money, access, customer data, fraud decisions, migrations, deploys, CI, shared rules, native SDK source, or a change larger than 100 files or 2500 lines."
+    means: "One review by the strongest model: money, access, customer data, fraud decisions, migrations, deploys, CI, shared rules, native SDK source, or a change larger than 100 files or 2500 lines. As in every tier, it merges only with an approving review of its exact commit and green checks."
     paths:
       - "**/*{billing,Billing,BILLING,price,Price,PRICE,pricing,Pricing,PRICING,credit,Credit,CREDIT,invoice,Invoice,INVOICE,charge,Charge,CHARGE,refund,Refund,REFUND,payment,Payment,PAYMENT,subscription,Subscription,SUBSCRIPTION,usage_event,usage-event,usageEvent,UsageEvent,usageevent,Usageevent,USAGE_EVENT,contract,Contract,CONTRACT,balance,Balance,BALANCE,entitlement,Entitlement,ENTITLEMENT,discount,Discount,DISCOUNT,payout,Payout,PAYOUT,ledger,Ledger,LEDGER,chargeback,Chargeback,CHARGEBACK}*"
       - "**/*{billing,Billing,BILLING,price,Price,PRICE,pricing,Pricing,PRICING,credit,Credit,CREDIT,invoice,Invoice,INVOICE,charge,Charge,CHARGE,refund,Refund,REFUND,payment,Payment,PAYMENT,subscription,Subscription,SUBSCRIPTION,usage_event,usage-event,usageEvent,UsageEvent,usageevent,Usageevent,USAGE_EVENT,contract,Contract,CONTRACT,balance,Balance,BALANCE,entitlement,Entitlement,ENTITLEMENT,discount,Discount,DISCOUNT,payout,Payout,PAYOUT,ledger,Ledger,LEDGER,chargeback,Chargeback,CHARGEBACK}*/**"
@@ -114,7 +114,7 @@ tiers:
       files: 100
       lines: 2500
   owner:
-    means: "A repository owner decides: the rules that decide what merges or deploys, infrastructure, published addresses, legal text."
+    means: "A second person with write access, who is not the pull request's author, reviews it, and a repository owner decides: the rules that decide what merges or deploys, infrastructure, published addresses, legal text. As in every tier, it merges only with an approving review of its exact commit and green checks."
     paths:
       - ".github/approval-policy.yml"
       - ".claude/approvals.yml"
@@ -145,6 +145,6 @@ questions:
   - "Does it change what a customer pays, who is charged, when, or what is free?"
   - "Does it delete customer data, keep it longer, or show or send it to someone new?"
   - "Does it weaken sign-in, permissions, two-factor, rate limits, or a fraud, liveness or face-match decision?"
-  - "Does it put a supplier's name, a public or compliance claim, or a published address in front of a customer, or change one?"
+  - "Does it name a supplier to a customer, make or change a compliance, certification, legal or competitor claim, or change or remove a published address?"
   - "Does it open, close or redesign a product, a flag default, a country or a screen for every customer, with no approved design named in the pull request?"
   - "Does it touch infrastructure, access keys, secrets, or the rules that decide what merges and deploys?"
