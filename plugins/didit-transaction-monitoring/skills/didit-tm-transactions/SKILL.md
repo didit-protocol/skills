@@ -32,7 +32,7 @@ To read a rule in full, pass its id to `didit_transaction_rule_get` (see didit-t
 `didit_transaction_create` records a transaction in the application and runs its rules on it.
 
 - Required: `transaction_id` (the customer's own unique id), `transaction_category`, `transaction_details` and `subject` (the party that started the transaction, usually a `vendor_data` reference).
-- `transaction_category` is one of `finance`, `kyc`, `user_event`, `audit_trail_event`, `gambling_bet`, `gambling_limit_change`, `gambling_bonus_change`. The shapes of `transaction_details` and `subject` depend on it. This connector creates no Travel Rule transfer: a crypto transfer that needs the Travel Rule is submitted from the customer's own backend or the Didit console (see didit-tm-travel-rule).
+- `transaction_category` is one of `finance`, `kyc`, `user_event`, `audit_trail_event`, `gambling_bet`, `gambling_limit_change`, `gambling_bonus_change`. The shapes of `transaction_details` and `subject` depend on it. On the Claude connection this connector creates no Travel Rule transfer: a crypto transfer that needs the Travel Rule is submitted from the customer's own backend or the Didit console (see didit-tm-travel-rule).
 - Optional: `counterparty`, `transaction_at` (ISO timestamp), `time_zone`, `custom_properties` (values rules read as `custom_values.<key>`), `network_snapshot`, `include_crypto_screening`.
 
 Before building a payload, call `didit_docs_search` for the category's field names. Do not guess them.

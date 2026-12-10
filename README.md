@@ -82,7 +82,7 @@ After installing any of the four MCP plugins (`didit`, `didit-transaction-monito
 - **Codex:** `codex plugin marketplace add didit-protocol/skills` then `codex plugin add <name>@didit`, where `<name>` is one of the four MCP plugins. `didit-api` is listed for Claude only.
 - **Cursor:** install the Cursor plugin from [github.com/didit-protocol/mcp](https://github.com/didit-protocol/mcp), or point Cursor at the `.cursor-plugin/plugin.json` file inside the plugin folder.
 
-Already added the Didit server by hand (custom connector or `claude mcp add`)? Keep it: the plugins use the same server name `didit` and URL.
+Already added the Didit server by hand (custom connector or `claude mcp add`)? In Claude the plugins use `https://mcp.didit.me/mcp/claude`, the server of Didit's Claude directory listing. If you added Didit by hand with the plain `https://mcp.didit.me/mcp` URL, remove that entry so Claude keeps one Didit server whose tools match the skills. If you added it on purpose with `read_only=true`, keep your entry and turn off the plugin's `didit` server in `/mcp` instead, so you keep read-only access. A toolset entry on the plain URL without `read_only=true` (`https://mcp.didit.me/mcp?toolsets=...`) only shortens the visible list on the full server, where every other tool stays reachable through discovery: remove it in Claude like the plain one. An entry that also has `read_only=true` is the read-only case above: keep it and turn off the plugin's `didit` server. In Codex and Cursor the plugins use `https://mcp.didit.me/mcp`: a hand-added entry with that URL can stay.
 
 ### Developer skills for the REST API
 
@@ -237,7 +237,8 @@ plugins/didit-user-management/       ← focused plugin: 5 skills (didit-users-*
 plugins/didit-authentication/        ← focused plugin: 4 guidance skills (didit-auth-*), same MCP server
 plugins/didit/                       ← the didit plugin: hosted MCP server + 9 skills
 ├── .claude-plugin/plugin.json        (also .codex-plugin/ and .cursor-plugin/)
-├── .mcp.json                         https://mcp.didit.me/mcp
+├── .mcp.json                         https://mcp.didit.me/mcp/claude (Claude)
+├── .mcp.full.json                    https://mcp.didit.me/mcp (Codex, Cursor)
 ├── skills/                           didit-connect, didit-verify-people, didit-review-queue, didit-run-checks,
 │                                     didit-verify-businesses, didit-monitor-transactions, didit-reports, didit-workspace-admin
 └── tests/                            tool-catalog.json (MCP tool snapshot) + prompts.md; every plugin also has evals/
