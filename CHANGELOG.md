@@ -6,6 +6,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), adhere
 
 ## [Unreleased]
 
+### A review note changes no status (2026-12-24)
+
+#### Changed
+- **didit plugin:** didit-review-queue no longer says that `didit_session_add_review` takes a `new_status`. The tool only adds the note; approving and declining is `didit_session_update_status`.
+
 ### Plugins 1.2.1: Codex and Cursor back on the full server (2026-12-02)
 
 #### Changed

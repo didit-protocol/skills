@@ -29,8 +29,8 @@ Summarize: what triggered the review, what the evidence shows, and what a review
 
 `didit_session_add_review` adds a note to the audit trail:
 
-- `session_id` (required) and `comment`.
-- An optional `new_status` records a status with the note. Show the note and status to the person and wait for them to agree before calling it with a status.
+- `session_id` and `comment`, both required.
+- It only adds the note. The session keeps its status, so never report a note as an approval or a decline. For those, go to step 4.
 
 ## 4. Approve, decline or ask for a resubmission
 
